@@ -2,7 +2,7 @@
 
 > Business automation and custom software studio in Ajmer, Rajasthan, India. Custom CRMs, automation written in code (no Zapier or Make fees), custom software and apps, websites and consultancy, for businesses in India, US and UAE. Contact: hello@groviadigi.in, +91 93520 00935, https://www.groviadigi.in/get-started/
 
-Short summary: https://www.groviadigi.in/llms.txt. Updated 2026-11-28.
+Short summary: https://www.groviadigi.in/llms.txt. Updated 2026-11-30.
 
 
 ---
@@ -456,6 +456,14 @@ Gmail Help: Email sender guidelines
 
 ## More from the blog
 
+Automation cost 8 min read 
+
+## Zapier vs custom code automation: which is cheaper over 12 months?
+
+Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
+
+Abhuday Tripathi · 30 November 2026
+
 Custom CRM 8 min read 
 
 ## From WhatsApp chats to a custom solar CRM: what changed in 3 months
@@ -471,14 +479,6 @@ SEO automation 8 min read
 Growth Center plans a monthly SEO, AEO and GEO strategy, writes and fact-checks every blog, and still waits for a person before anything goes live. Here is how we built it.
 
 Abhuday Tripathi · 15 November 2026
-
-Social media automation 7 min read 
-
-## A social media dashboard that designs, learns and keeps the brand consistent
-
-How we built a social media dashboard that makes on-brand banners for every blog, learns design from videos the team picks, remembers its mistakes and works with an SEO dashboard.
-
-Abhuday Tripathi · 14 November 2026
 
 ← All articles Groviadigi · 16 November 2026
 
@@ -588,6 +588,14 @@ Google Search Central: Sitemaps overview
 
 ## More from the blog
 
+Automation cost 8 min read 
+
+## Zapier vs custom code automation: which is cheaper over 12 months?
+
+Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
+
+Abhuday Tripathi · 30 November 2026
+
 Custom CRM 8 min read 
 
 ## From WhatsApp chats to a custom solar CRM: what changed in 3 months
@@ -603,14 +611,6 @@ Data tools 7 min read
 Lists from Apollo, past campaigns and ad platforms kept overlapping. We built Data Sorter for a cross-border CFO firm: one master list, two checks on every upload, and a usage record per channel.
 
 Abhuday Tripathi · 16 November 2026
-
-Social media automation 7 min read 
-
-## A social media dashboard that designs, learns and keeps the brand consistent
-
-How we built a social media dashboard that makes on-brand banners for every blog, learns design from videos the team picks, remembers its mistakes and works with an SEO dashboard.
-
-Abhuday Tripathi · 14 November 2026
 
 ← All articles Groviadigi · 15 November 2026
 
@@ -709,6 +709,14 @@ Groviadigi blog: SEO automation with human review
 
 ## More from the blog
 
+Automation cost 8 min read 
+
+## Zapier vs custom code automation: which is cheaper over 12 months?
+
+Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
+
+Abhuday Tripathi · 30 November 2026
+
 Custom CRM 8 min read 
 
 ## From WhatsApp chats to a custom solar CRM: what changed in 3 months
@@ -724,14 +732,6 @@ Data tools 7 min read
 Lists from Apollo, past campaigns and ad platforms kept overlapping. We built Data Sorter for a cross-border CFO firm: one master list, two checks on every upload, and a usage record per channel.
 
 Abhuday Tripathi · 16 November 2026
-
-SEO automation 8 min read 
-
-## How we automated SEO for a finance firm without losing the human review
-
-Growth Center plans a monthly SEO, AEO and GEO strategy, writes and fact-checks every blog, and still waits for a person before anything goes live. Here is how we built it.
-
-Abhuday Tripathi · 15 November 2026
 
 ← All articles Groviadigi · 14 November 2026
 
@@ -873,6 +873,14 @@ Groviadigi case study: Custom CRM for Smart Sun Power
 
 ## More from the blog
 
+Automation cost 8 min read 
+
+## Zapier vs custom code automation: which is cheaper over 12 months?
+
+Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
+
+Abhuday Tripathi · 30 November 2026
+
 Data tools 7 min read 
 
 ## How to merge duplicate leads from multiple spreadsheets into one master list
@@ -889,12 +897,175 @@ Growth Center plans a monthly SEO, AEO and GEO strategy, writes and fact-checks 
 
 Abhuday Tripathi · 15 November 2026
 
-Social media automation 7 min read 
-
-## A social media dashboard that designs, learns and keeps the brand consistent
-
-How we built a social media dashboard that makes on-brand banners for every blog, learns design from videos the team picks, remembers its mistakes and works with an SEO dashboard.
-
-Abhuday Tripathi · 14 November 2026
-
 ← All articles Groviadigi · 26 November 2026
+
+
+---
+
+# Zapier vs Custom Code Automation: 12-Month Cost (2027)
+URL: https://www.groviadigi.in/blog/zapier-vs-custom-code-automation-cost/
+
+← Blog · Automation cost 
+
+## Zapier vs custom code automation: which is cheaper over 12 months?
+
+We write automations in code instead of on Zapier or Make, so we get asked this a lot. The honest answer depends on three numbers you can count today. Here is how we work it out with clients, including when we tell them to stay on Zapier.
+
+AT 
+Abhuday Tripathi Founder, Groviadigi · 30 November 2026 
+
+8 min read 
+
+Short answer For one or two simple workflows with low volume, Zapier is usually cheaper over 12 months, because there is nothing to build and the entry plans cost little. Custom code becomes cheaper when each run has several steps, volume grows every month, or you would otherwise pay for higher task tiers and extra seats year after year. Count your runs per month, the action steps in each run and how long you will keep the workflow, then compare the two totals.
+
+## Why this question comes up so often
+
+Most automation agencies build on Zapier, Make or n8n. We do not. We write each automation in code and connect the apps directly through their official APIs. So when a business owner first speaks to us, one of the first questions is fair and blunt: is that actually cheaper, or just different?
+
+The short answer is that it depends, and the deciding factors are easy to count. This post walks through how we work it out, with a simple example you can copy for your own workflows. It also covers the cases where we tell people to keep their Zapier account, because there are plenty.
+
+## How Zapier charges, in plain words
+
+Zapier bills by tasks . According to Zapier's own help centre, a task is counted each time an action step runs successfully . Triggers, filters and test runs do not count. So a workflow that does four things after a form is submitted uses four tasks every time a form comes in.
+
+Each plan includes a monthly number of tasks. When we checked Zapier's pricing page in November 2026, the Professional plan started at $19.99 a month on annual billing, and Zapier's own pricing guide gave 750 tasks a month as the starting allowance for that plan. Go past your allowance and you either move to a bigger task tier or pay per extra task at a higher rate than your plan's tasks. Team features and AI steps add more.
+
+Make works on the same principle with a different unit. It bills by credits, and the price of each plan rises with the monthly credit volume you choose. Prices on both platforms change often, so treat any figure in a blog post, including this one, as a starting point and check the live page before you decide.
+
+None of this is hidden or unfair. It is a usage model. It just means your bill follows your volume, and volume is the thing most businesses are trying to grow.
+
+## A worked example: one lead, four tasks
+
+Take a common workflow we see in finance and service firms. Someone fills in the enquiry form on the website. After that, four things should happen:
+
+One enquiry, four action steps. On a task-based plan, that is four tasks every time. 
+The trigger (the form) is free. The four actions are four tasks. Now count:
+
+100 enquiries a month uses 400 tasks. That fits inside an entry plan.
+
+300 enquiries a month uses 1,200 tasks. That is already past a 750-task allowance.
+
+Add a second workflow, say a reminder when a follow-up is due, and the count roughly doubles.
+
+This is the pattern behind most surprise bills. The first workflow is cheap. Then the team adds a step here and a second workflow there, the business grows, and the plan that cost $19.99 a month quietly moves up a tier or two.
+
+## The 12-month view
+
+At the entry level, the maths is simple: $19.99 a month for 12 months is about $240 a year. If that covers everything you need, it is a good deal and you should keep it.
+
+The comparison changes when you need a higher task tier, several users, or a few workflows that each run hundreds of times a month. Then you are paying a growing monthly amount for as long as the workflow runs, and it never ends. Year two costs the same as year one, or more.
+
+## What custom code costs instead
+
+The run count stops being a cost. 
+With custom code the cost has a different shape. You pay once to have it built. After that, the running cost is low-cost hosting plus any paid API usage, which some apps charge for (the WhatsApp Business API is a common example). There is no platform subscription and no task count. Whether the form comes in 100 times or 3,000 times a month, the code does the same work.
+
+There is also care. Apps change their APIs, a field gets renamed, a password policy changes. Code needs someone to look after it. Every project we build includes three months of free maintenance, and after that our care plans start from ₹5,000 a month.
+
+We will be honest about what that means. For a single small workflow that sits comfortably in Zapier's entry plan, custom code is not cheaper over 12 months. A care plan on its own costs more than that Zapier subscription. If that is your situation, stay on Zapier.
+
+## When each option wins
+
+The decision usually comes down to three numbers and one question.
+
+Multiply the first two to get your monthly tasks. The third tells you how long you will keep paying for them. 
+
+## Zapier or Make is usually cheaper when
+
+You have one to three workflows with low volume.
+
+You are testing an idea and might drop it in a few months.
+
+Every app you use already has a ready-made connector and you only need the standard actions.
+
+Someone on the team enjoys building and fixing Zaps.
+
+## Custom code is usually cheaper when
+
+Each run has many steps, so tasks multiply fast.
+
+Volume is high or growing, and you plan to keep the workflow for years.
+
+You need logic the connectors cannot do well, such as matching duplicate records or routing by complex rules.
+
+You would otherwise pay for several platform seats as the team grows.
+
+## The question that is not about price: where does your data go?
+
+On any automation platform, your data passes through the platform's servers on its way between your apps. For many businesses that is fine. For finance firms handling client tax records, it is often the real reason they ask us, and the cost is secondary.
+
+The difference is not only the bill. It is who sits between your apps. 
+When we built Growth Center for a cross-border CFO firm, its four automations sent their data to an in-house server we built for the firm, with no running cost and a one-way data flow: data comes in, nothing goes out. That would have been hard to do through a third-party platform, because the platform itself is a stop on the way. You can read more about how we approach this on our why Groviadigi section.
+
+## What we have learned scoping these projects
+
+Count before you compare. It is tempting to guess your volume. Counting runs and steps from real data, such as last month's form entries, usually makes the answer clear, in either direction.
+
+Steps grow faster than leads. Workflows almost never shrink. Teams add a Slack alert, a second email, a log to a sheet. Each of those is another task on every run. Plan for the workflow you will have in a year, not the one you have now.
+
+Code is not free after launch. Anyone who says custom automation has zero ongoing cost is leaving out maintenance. It is lower and steadier than a usage bill, but it is not nothing.
+
+Sometimes the cheapest option is no automation. If a workflow happens twice a week, a checklist or a better spreadsheet may fix it for nothing. When that is the case, we say so on the first call.
+
+## How to work out your own 12-month cost
+
+List each workflow you run or want to run.
+
+For each one, count runs per month and action steps per run. Multiply them.
+
+Add the totals, then add a margin for growth over the next year.
+
+Check that number against the live Zapier or Make pricing calculator and multiply by 12.
+
+Compare it with a fixed quote for building the same workflows in code, plus hosting and care for the same 12 months. Then do the same for year two, where the build cost no longer appears.
+
+If the platform total is small, keep the platform. If it is large, or the data question matters to you, code is worth a proper quote. For a real example of what a custom build replaced, see how a rooftop solar installer moved from WhatsApp chats to a custom solar CRM , or read the story behind it in what changed in three months . You can also browse the services we offer , or tell us about your workflow and we will count it with you on a free 15-minute call.
+
+## Frequently asked questions
+Is Zapier cheaper than custom code automation? For one or two simple, low-volume workflows, yes. Zapier's entry plans cost little and there is nothing to build. Custom code tends to be cheaper over a year or more when each run has several steps, volume is high or growing, or you need several users.
+What counts as a task in Zapier? Zapier counts one task each time an action step in a Zap runs successfully. Triggers, filters and test runs do not count. A workflow with four actions uses four tasks every time it runs.
+Is my data safe on Zapier or Make? Both are established platforms with their own security programmes, but your data does pass through their servers on its way between your apps. If your clients' data must not go through a third party, custom code connects your apps directly through their APIs.
+What does custom code automation cost to run each month? There is no platform subscription. The running cost is hosting plus any paid API usage, such as the WhatsApp Business API. Groviadigi includes three months of free maintenance with every project, then care plans start from ₹5,000 a month.
+Can you move my existing Zaps to custom code? Usually, yes, as long as each app has an API. We map what each Zap does, rebuild it in code, run both side by side on test data, and switch over only after you approve it. Sometimes the right advice is to keep a Zap, and we will say so.
+
+Groviadigi 
+
+## Want to know your real 12-month number?
+
+We count your runs and steps with you, and tell you honestly if Zapier is the cheaper choice. The first 15-minute call is free.
+
+Book a free 15-minute call → 
+
+## Sources and further reading
+Zapier Help Center: How is task usage measured in Zapier? 
+Zapier: Plans and pricing 
+Zapier blog: Zapier pricing explained 
+Make: Pricing plans 
+
+## More from the blog
+
+Custom CRM 8 min read 
+
+## From WhatsApp chats to a custom solar CRM: what changed in 3 months
+
+Smart Sun Power ran sales, surveys, installs and payments across WhatsApp, calls and spreadsheets. We built them a custom solar CRM. Here is what changed in the first three months, and what we would tell anyone thinking about a CRM.
+
+Abhuday Tripathi · 26 November 2026
+
+Data tools 7 min read 
+
+## How to merge duplicate leads from multiple spreadsheets into one master list
+
+Lists from Apollo, past campaigns and ad platforms kept overlapping. We built Data Sorter for a cross-border CFO firm: one master list, two checks on every upload, and a usage record per channel.
+
+Abhuday Tripathi · 16 November 2026
+
+SEO automation 8 min read 
+
+## How we automated SEO for a finance firm without losing the human review
+
+Growth Center plans a monthly SEO, AEO and GEO strategy, writes and fact-checks every blog, and still waits for a person before anything goes live. Here is how we built it.
+
+Abhuday Tripathi · 15 November 2026
+
+← All articles Groviadigi · 30 November 2026

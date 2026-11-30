@@ -40,6 +40,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 <!--CONTENT-->
 ## Blog
+- Zapier vs custom code automation: which is cheaper over 12 months?: https://www.groviadigi.in/blog/zapier-vs-custom-code-automation-cost/
 - From WhatsApp chats to a custom solar CRM: what changed in 3 months: https://www.groviadigi.in/blog/whatsapp-to-custom-solar-crm/
 - How to merge duplicate leads from multiple spreadsheets into one master list: https://www.groviadigi.in/blog/merge-duplicate-leads-master-list/
 - How we automated SEO for a finance firm without losing the human review: https://www.groviadigi.in/blog/seo-automation-with-human-review/
@@ -47,6 +48,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 ## News (AI and automation, updated daily)
 - Newsroom: https://www.groviadigi.in/news/
+- 2026-11-30: AI shopping agents placed over 100 times more orders this Cyber Week, Forter data shows: https://www.groviadigi.in/news/forter-ai-agent-orders-cyber-week/
 - 2026-11-28: AI assistants are sending far more holiday shoppers to online stores, Adobe data shows: https://www.groviadigi.in/news/adobe-ai-shopping-traffic-holidays/
 - 2026-11-27: Google opens Workspace to AI agents through MCP servers, and from February they must use them: https://www.groviadigi.in/news/google-workspace-mcp-ai-agents/
 - 2026-11-26: Cloudflare launches Search for Agents, a search endpoint that lets AI agents query your website: https://www.groviadigi.in/news/cloudflare-search-for-agents/
@@ -56,7 +58,6 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 - 2026-11-16: AT&T runs nearly 500 AI agent workflows, and every one starts with a human checking it: https://www.groviadigi.in/news/att-agentic-workflows-human-review/
 - 2026-11-16: OpenAI launches ChatGPT Wallet so AI agents can pay, and tells businesses to stop blocking them: https://www.groviadigi.in/news/chatgpt-wallet-agent-payments/
 - 2026-11-15: IBM and Microsoft launch Imagine Enterprise, an AI agent platform with 6,000+ prebuilt agents: https://www.groviadigi.in/news/ibm-microsoft-imagine-enterprise-agent-platform/
-- 2026-11-14: Gartner: only 21% of service leaders have cut agent headcount because of AI: https://www.groviadigi.in/news/gartner-ai-customer-service-headcount-survey/
 <!--/CONTENT-->
 
 ## Get started
