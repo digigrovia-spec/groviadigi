@@ -48,6 +48,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 ## News (AI and automation, updated daily)
 - Newsroom: https://www.groviadigi.in/news/
+- 2026-12-02: EU deadline arrives: AI tools must now mark the images, audio and text they generate: https://www.groviadigi.in/news/eu-ai-act-ai-content-marking-deadline/
 - 2026-12-01: AWS lets its customer service AI issue refunds on its own, up to a limit each business sets: https://www.groviadigi.in/news/amazon-connect-ai-agent-refunds/
 - 2026-11-30: AI shopping agents placed over 100 times more orders this Cyber Week, Forter data shows: https://www.groviadigi.in/news/forter-ai-agent-orders-cyber-week/
 - 2026-11-28: AI assistants are sending far more holiday shoppers to online stores, Adobe data shows: https://www.groviadigi.in/news/adobe-ai-shopping-traffic-holidays/
@@ -57,7 +58,6 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 - 2026-11-20: AWS Marketplace now lets AI agents buy software, within budgets and rules a company sets: https://www.groviadigi.in/news/aws-marketplace-ai-agents-buy-software/
 - 2026-11-19: Microsoft adds spending limits for AI agents as company AI bills grow harder to track: https://www.groviadigi.in/news/microsoft-ai-agent-spending-limits/
 - 2026-11-16: AT&T runs nearly 500 AI agent workflows, and every one starts with a human checking it: https://www.groviadigi.in/news/att-agentic-workflows-human-review/
-- 2026-11-16: OpenAI launches ChatGPT Wallet so AI agents can pay, and tells businesses to stop blocking them: https://www.groviadigi.in/news/chatgpt-wallet-agent-payments/
 <!--/CONTENT-->
 
 ## Get started
