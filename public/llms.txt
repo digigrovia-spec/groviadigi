@@ -48,6 +48,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 ## News (AI and automation, updated daily)
 - Newsroom: https://www.groviadigi.in/news/
+- 2026-12-04: Salesforce and OpenAI launch ChatGPTforce, putting CRM work and always-on agents inside ChatGPT: https://www.groviadigi.in/news/salesforce-openai-chatgptforce-crm/
 - 2026-12-03: Zapier lets AI agents in Claude and ChatGPT build Zaps that keep running after the chat ends: https://www.groviadigi.in/news/zapier-agent-built-zaps-public-beta/
 - 2026-12-02: EU deadline arrives: AI tools must now mark the images, audio and text they generate: https://www.groviadigi.in/news/eu-ai-act-ai-content-marking-deadline/
 - 2026-12-01: AWS lets its customer service AI issue refunds on its own, up to a limit each business sets: https://www.groviadigi.in/news/amazon-connect-ai-agent-refunds/
@@ -57,7 +58,6 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 - 2026-11-26: Cloudflare launches Search for Agents, a search endpoint that lets AI agents query your website: https://www.groviadigi.in/news/cloudflare-search-for-agents/
 - 2026-11-21: Citi tells customers they carry the risk if a third-party AI agent misuses their account: https://www.groviadigi.in/news/citi-ai-agent-liability-customers/
 - 2026-11-20: AWS Marketplace now lets AI agents buy software, within budgets and rules a company sets: https://www.groviadigi.in/news/aws-marketplace-ai-agents-buy-software/
-- 2026-11-19: Microsoft adds spending limits for AI agents as company AI bills grow harder to track: https://www.groviadigi.in/news/microsoft-ai-agent-spending-limits/
 <!--/CONTENT-->
 
 ## Get started
