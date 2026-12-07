@@ -40,6 +40,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 <!--CONTENT-->
 ## Blog
+- How to track sales follow-ups without a CRM (and when you finally need one): https://www.groviadigi.in/blog/track-sales-follow-ups-without-crm/
 - Zapier vs custom code automation: which is cheaper over 12 months?: https://www.groviadigi.in/blog/zapier-vs-custom-code-automation-cost/
 - From WhatsApp chats to a custom solar CRM: what changed in 3 months: https://www.groviadigi.in/blog/whatsapp-to-custom-solar-crm/
 - How to merge duplicate leads from multiple spreadsheets into one master list: https://www.groviadigi.in/blog/merge-duplicate-leads-master-list/
