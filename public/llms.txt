@@ -49,6 +49,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 ## News (AI and automation, updated daily)
 - Newsroom: https://www.groviadigi.in/news/
+- 2026-12-08: Digits launches AI agents that do small-business bookkeeping, with accountants signing off: https://www.groviadigi.in/news/digits-ai-accounting-agents-smb/
 - 2026-12-07: FBI warns attackers now use AI agents to automate break-ins, and tells firms to automate their response: https://www.groviadigi.in/news/fbi-ai-agent-cyber-attacks-warning/
 - 2026-12-05: EY survey: 99% of organisations using AI agents hit a problem or near miss in the past year: https://www.groviadigi.in/news/ey-survey-ai-agent-controls/
 - 2026-12-04: Salesforce and OpenAI launch ChatGPTforce, putting CRM work and always-on agents inside ChatGPT: https://www.groviadigi.in/news/salesforce-openai-chatgptforce-crm/
@@ -58,7 +59,6 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 - 2026-11-30: AI shopping agents placed over 100 times more orders this Cyber Week, Forter data shows: https://www.groviadigi.in/news/forter-ai-agent-orders-cyber-week/
 - 2026-11-28: AI assistants are sending far more holiday shoppers to online stores, Adobe data shows: https://www.groviadigi.in/news/adobe-ai-shopping-traffic-holidays/
 - 2026-11-27: Google opens Workspace to AI agents through MCP servers, and from February they must use them: https://www.groviadigi.in/news/google-workspace-mcp-ai-agents/
-- 2026-11-26: Cloudflare launches Search for Agents, a search endpoint that lets AI agents query your website: https://www.groviadigi.in/news/cloudflare-search-for-agents/
 <!--/CONTENT-->
 
 ## Get started
