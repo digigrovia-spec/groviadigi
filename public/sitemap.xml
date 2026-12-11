@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://www.groviadigi.in/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.groviadigi.in/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
   <url><loc>https://www.groviadigi.in/get-started/</loc><lastmod>2026-11-26</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.groviadigi.in/services/</loc><lastmod>2026-11-26</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.groviadigi.in/work/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
@@ -8,8 +8,8 @@
   <url><loc>https://www.groviadigi.in/about/</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.groviadigi.in/testimonials/</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.groviadigi.in/faq/</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.groviadigi.in/blog/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.groviadigi.in/news/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.groviadigi.in/blog/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.groviadigi.in/news/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.groviadigi.in/privacy/</loc><lastmod>2026-11-26</lastmod><priority>0.3</priority></url>
   <url><loc>https://www.groviadigi.in/terms/</loc><lastmod>2026-11-26</lastmod><priority>0.3</priority></url>
   <url><loc>https://www.groviadigi.in/work/solar-crm-smart-sun-power/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
@@ -19,6 +19,7 @@
   <url><loc>https://www.groviadigi.in/blog/merge-duplicate-leads-master-list/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority><image:image><image:loc>https://www.groviadigi.in/images/blog/merge-duplicate-leads-master-list-banner.jpg</image:loc><image:title>Data Sorter: many contact lists merged into one master database</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/blog/seo-automation-with-human-review/</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority><image:image><image:loc>https://www.groviadigi.in/images/blog/seo-automation-banner.jpg</image:loc><image:title>Growth Center: SEO automation with a human review step</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/blog/social-media-dashboard-brand-consistency/</loc><lastmod>2026-11-14</lastmod><priority>0.7</priority><image:image><image:loc>https://www.groviadigi.in/images/blog/social-dashboard-banner.jpg</image:loc><image:title>A social media dashboard that keeps every creative on brand</image:title></image:image></url>
+  <url><loc>https://www.groviadigi.in/news/google-gemini-agent-minis-workspace/</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority><image:image><image:loc>https://www.groviadigi.in/images/news/google-gemini-agent-minis-workspace-banner.jpg</image:loc><image:title>An AI agent icon on a dark gradient, standing for AI coworkers inside everyday office apps</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/news/rsa-ai-agent-access-revoke-survey/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority><image:image><image:loc>https://www.groviadigi.in/images/news/rsa-ai-agent-access-revoke-survey-banner.jpg</image:loc><image:title>A shield over an AI agent, standing for the ability to switch off an agent's access quickly</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/news/digits-ai-accounting-agents-smb/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority><image:image><image:loc>https://www.groviadigi.in/images/news/digits-ai-accounting-agents-smb-banner.jpg</image:loc><image:title>An AI agent working inside a ledger, standing for bookkeeping tasks done by software and approved by accountants</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/news/fbi-ai-agent-cyber-attacks-warning/</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority><image:image><image:loc>https://www.groviadigi.in/images/news/fbi-ai-agent-cyber-attacks-warning-banner.jpg</image:loc><image:title>A shield in front of automated systems, standing for defences that react at machine speed</image:title></image:image></url>
