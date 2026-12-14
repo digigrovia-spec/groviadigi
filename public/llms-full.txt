@@ -456,6 +456,175 @@ Gmail Help: Email sender guidelines
 
 ## More from the blog
 
+Custom website 8 min read 
+
+## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
+
+We replaced a cross-border CFO firm's WordPress site with a custom-coded one: 54 service pages in three practice hubs, SEO written into the code, no theme and no plugins. Here is what we kept, what we dropped and what we learned.
+
+Abhuday Tripathi · 14 December 2026
+
+Sales follow-ups 7 min read 
+
+## How to track sales follow-ups without a CRM (and when you finally need one)
+
+You can track sales follow-ups well in a simple spreadsheet if every lead has an owner, a next action and a due date. Here is the setup we suggest, and the signs that tell you it is time for a CRM.
+
+Abhuday Tripathi · 7 December 2026
+
+Automation cost 8 min read 
+
+## Zapier vs custom code automation: which is cheaper over 12 months?
+
+Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
+
+Abhuday Tripathi · 30 November 2026
+
+← All articles Groviadigi · 16 November 2026
+
+
+---
+
+# Rebuilding a Website Without WordPress: 2027 Guide
+URL: https://www.groviadigi.in/blog/rebuild-website-without-wordpress/
+
+← Blog · Custom website 
+
+## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
+
+No theme, no plugins, and SEO written into every page. Here is how we rebuilt a cross-border CFO firm's website around its 54 services, and when we would tell you not to bother.
+
+AT 
+Abhuday Tripathi Founder, Groviadigi · 14 December 2026 
+
+8 min read 
+
+Short answer We rebuilt a cross-border CFO firm's WordPress site in plain code: no theme, no plugins, and canonical URLs, meta descriptions and share images written into every page. We kept all 54 services, each on its own page inside three practice hubs, and dropped the theme, the SEO plugin and the update chores that came with them. Leaving WordPress is worth it when the theme and plugins shape your site more than your services do; if a small site runs well on WordPress, keep it.
+
+## When is it worth rebuilding a website without WordPress?
+
+It is worth it when the theme and the plugins have started deciding how your site works, instead of your services and your visitors. That was true for this client. It is not true for everyone, and we come back to that at the end.
+
+The client is a cross-border CFO firm. It handles virtual CFO, tax and compliance work for businesses and families in the US and India. Its old website ran on WordPress, built on a theme, with the search settings handled by a plugin. Meanwhile the firm had grown to 54 services across three practices. The website had not kept up in any organised way.
+
+We designed and built a new site from scratch. It went live in October 2026, ahead of the 7 November deadline. This post covers what we dropped, what we kept, what we added, and what we would tell anyone thinking of doing the same.
+
+The rebuild in numbers. Every service now has its own page and URL. 
+
+## What we dropped
+
+Same services, different foundations. 
+
+## The theme
+
+A theme gives you a finished layout on day one. The cost shows up later, when your content no longer fits the shape the theme expects.
+
+Fifty-four services, from US incorporation and ITIN to GST and FEMA compliance, do not sit comfortably in a generic services grid. A first-time visitor needed a structure they could follow, and the theme was working against that. So the new site has no theme. Every page was built from scratch around the firm’s own practices.
+
+## The SEO plugin
+
+No plugin needed. 
+On the old site, search settings lived in a plugin. That is fine while you stay on WordPress. Leave it, and those settings do not come with you. On a custom site, SEO has to be part of the code.
+
+So we wrote it in. Every page carries a canonical URL, a meta description and a share image. Google’s guide to canonical URLs explains why the first matters: it tells search engines which version of a page is the main one. The meta description is one of the sources Google uses for the snippet under your result . The share image is what people see when someone posts the link.
+
+None of this needs a plugin. It needs to be written for every page, every time. If you go custom, put it in the page template itself, so no page can go out without it.
+
+## The update chores
+
+Before, every change came with a side task: keep track of theme and plugin updates. Now changes go straight into the code. There is no plugin list to keep current.
+
+To be honest about it, custom code is not zero upkeep. Someone still has to make the changes, and that someone is a developer rather than whoever has the admin login. That is why every project we build comes with three months of free maintenance, and a monthly care plan after that for clients who want one.
+
+## What we kept
+
+A rebuild is a chance to throw things out. The risk is throwing out the parts that were working.
+
+## Every service, each on its own page
+
+All 54 services stayed. They now sit in three practice hubs: USA CFO Services, India CFO Services and Family Office. That is 18 service pages for the USA, 23 for India and 13 for the Family Office. Each hub has an overview and its own list of services, and each service has its own page and URL.
+
+One page per service helps readers and search engines in the same way. A page about ITIN can answer the ITIN question properly, instead of sharing space with GST. And because the structure follows the three practices, a new service has an obvious place to go.
+
+## The proof a finance firm needs
+
+People do not book a call with a finance firm they do not trust. Reviews, client names and the people behind the work had to show early, not three clicks in. The homepage carries 30 client logos for exactly that reason.
+
+## A home for guides
+
+Tax and compliance guides needed a section that readers and search engines could find without hunting. The Insights section does that. Site-wide search covers services, pages and Insights articles, and pressing the / key opens it. Three new guides went up there in October 2026.
+
+## What we added
+
+## Contact in two time zones
+
+Prospects in India and the US needed to reach the right team during their own working hours. The contact section now lists US and India phone lines with office hours in EST and IST, plus WhatsApp. It sounds small. For a firm whose clients sit ten and a half hours apart, it removes a real reason not to get in touch.
+
+## A booking flow that does not slow every page
+
+Discovery calls are booked through a scheduler. A booking widget is third-party code, and loading it on every page view makes every page heavier. So the scheduler loads only after a visitor clicks to book, with email as a fallback. Google’s web.dev team recommends the same approach for third-party embeds : load them when someone needs them.
+
+## Policy pages
+
+Privacy, terms and accessibility pages went live with the site, not as an afterthought. If you are writing an accessibility page for the first time, the W3C’s Web Content Accessibility Guidelines are the standard most of them refer to.
+
+## How the project ran
+
+Five steps. The first one decided what made it into the launch. 
+Before any design work, every feature was ranked P1, P2 or P3, and the integrations were planned. That ranking kept the first release focused on what visitors need most. A P3 idea can wait for a later release without holding up the launch.
+
+Everyone worked from one project dashboard, with tasks, owners and progress in one live view, instead of chasing updates in chats and calls. Then came design (a visual system and page assets), development (every page built from scratch, with the SEO fields written in) and the launch, which replaced the WordPress site in October 2026.
+
+## What we learned
+
+Rank features before you design anything. Every website project collects ideas. Putting each one in P1, P2 or P3 early is the cheapest way to stop a launch date from drifting.
+
+Build around services, not pages. When the structure follows how the business is actually organised, the site stays tidy as it grows. When it follows a theme, it fills up page by page until nobody can find anything.
+
+Leaving a plugin means owning what it did. Before you switch, list everything your plugins quietly handle: titles, descriptions, canonical tags, share images, sitemaps, forms. Each one needs a new home in the code.
+
+Plan for every URL that changes. If any address changes in a rebuild, redirect the old one. Google’s guide to site moves with URL changes walks through how to do it so you keep what the old pages had earned.
+
+## Should you leave WordPress?
+
+Often, no. If your site has a handful of pages, a theme that fits and a team that edits it happily, keep it. A rebuild costs time and money, and a well-run WordPress site does the job. We would tell you that on the first call rather than sell you a new website.
+
+A custom-coded site starts to make sense when:
+
+you have many services and the theme cannot show them in a way a first-time visitor can follow;
+
+your SEO depends on a plugin you would rather not depend on;
+
+theme and plugin updates take more of your time than the content does;
+
+you need things the theme fights, such as contact by time zone or a booking tool that loads only on demand.
+
+If that sounds like your site, see the services we offer , read how we work , or tell us about your website . The first 15-minute call is free. You can also read how the same firm’s SEO now runs through a dashboard with human review .
+
+## Frequently asked questions
+Is a custom-coded website better than WordPress for SEO? Not on its own. Search engines rank pages, not platforms. A custom site lets you write canonical URLs, meta descriptions and share images into every page without a plugin, but the content and the structure of the site still decide how well it ranks.
+Will I lose my Google rankings if I move off WordPress? Not if you plan it. Keep the same URLs where you can, and redirect every address that changes to its new page. Google's guide to site moves explains the steps. Expect some movement in rankings for a while as Google picks up the changes.
+How do you update a website that has no WordPress admin? Changes go straight into the code, usually by a developer. That is why every project we build includes three months of free maintenance, then an optional care plan from ₹5,000 a month. If your team edits pages every day, tell us on the first call so the build fits how you work.
+How long does a website rebuild take? It depends on the number of pages and features. Ranking every feature P1, P2 or P3 at the start keeps the first release focused, which is the biggest single help with timing. We confirm the plan in writing after the consultancy, before any build work starts.
+How much does a custom website cost? It depends on the pages, features and integrations. We give a fixed written quote after a free 15-minute call and a short consultancy to map what you need. If the call shows your current site is fine, we say so and stop there at no cost.
+
+Groviadigi 
+
+## Has your website outgrown its theme?
+
+We build websites in code around your services, with SEO written into every page. If your current site is fine, we will tell you. The first 15-minute call is free.
+
+Book a free 15-minute call → 
+
+## Sources and further reading
+Google Search Central: How to specify a canonical URL 
+Google Search Central: Control your snippets in search results 
+Google Search Central: Site moves with URL changes 
+web.dev: Best practices for using third-party embeds 
+W3C: Web Content Accessibility Guidelines (WCAG) overview 
+
+## More from the blog
+
 Sales follow-ups 7 min read 
 
 ## How to track sales follow-ups without a CRM (and when you finally need one)
@@ -480,7 +649,7 @@ Smart Sun Power ran sales, surveys, installs and payments across WhatsApp, calls
 
 Abhuday Tripathi · 26 November 2026
 
-← All articles Groviadigi · 16 November 2026
+← All articles Groviadigi · 14 December 2026
 
 
 ---
@@ -588,6 +757,14 @@ Google Search Central: Sitemaps overview
 
 ## More from the blog
 
+Custom website 8 min read 
+
+## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
+
+We replaced a cross-border CFO firm's WordPress site with a custom-coded one: 54 service pages in three practice hubs, SEO written into the code, no theme and no plugins. Here is what we kept, what we dropped and what we learned.
+
+Abhuday Tripathi · 14 December 2026
+
 Sales follow-ups 7 min read 
 
 ## How to track sales follow-ups without a CRM (and when you finally need one)
@@ -603,14 +780,6 @@ Automation cost 8 min read
 Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
 
 Abhuday Tripathi · 30 November 2026
-
-Custom CRM 8 min read 
-
-## From WhatsApp chats to a custom solar CRM: what changed in 3 months
-
-Smart Sun Power ran sales, surveys, installs and payments across WhatsApp, calls and spreadsheets. We built them a custom solar CRM. Here is what changed in the first three months, and what we would tell anyone thinking about a CRM.
-
-Abhuday Tripathi · 26 November 2026
 
 ← All articles Groviadigi · 15 November 2026
 
@@ -709,6 +878,14 @@ Groviadigi blog: SEO automation with human review
 
 ## More from the blog
 
+Custom website 8 min read 
+
+## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
+
+We replaced a cross-border CFO firm's WordPress site with a custom-coded one: 54 service pages in three practice hubs, SEO written into the code, no theme and no plugins. Here is what we kept, what we dropped and what we learned.
+
+Abhuday Tripathi · 14 December 2026
+
 Sales follow-ups 7 min read 
 
 ## How to track sales follow-ups without a CRM (and when you finally need one)
@@ -724,14 +901,6 @@ Automation cost 8 min read
 Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
 
 Abhuday Tripathi · 30 November 2026
-
-Custom CRM 8 min read 
-
-## From WhatsApp chats to a custom solar CRM: what changed in 3 months
-
-Smart Sun Power ran sales, surveys, installs and payments across WhatsApp, calls and spreadsheets. We built them a custom solar CRM. Here is what changed in the first three months, and what we would tell anyone thinking about a CRM.
-
-Abhuday Tripathi · 26 November 2026
 
 ← All articles Groviadigi · 14 November 2026
 
@@ -881,6 +1050,14 @@ Google Docs Editors Help: TODAY function
 
 ## More from the blog
 
+Custom website 8 min read 
+
+## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
+
+We replaced a cross-border CFO firm's WordPress site with a custom-coded one: 54 service pages in three practice hubs, SEO written into the code, no theme and no plugins. Here is what we kept, what we dropped and what we learned.
+
+Abhuday Tripathi · 14 December 2026
+
 Automation cost 8 min read 
 
 ## Zapier vs custom code automation: which is cheaper over 12 months?
@@ -896,14 +1073,6 @@ Custom CRM 8 min read
 Smart Sun Power ran sales, surveys, installs and payments across WhatsApp, calls and spreadsheets. We built them a custom solar CRM. Here is what changed in the first three months, and what we would tell anyone thinking about a CRM.
 
 Abhuday Tripathi · 26 November 2026
-
-Data tools 7 min read 
-
-## How to merge duplicate leads from multiple spreadsheets into one master list
-
-Lists from Apollo, past campaigns and ad platforms kept overlapping. We built Data Sorter for a cross-border CFO firm: one master list, two checks on every upload, and a usage record per channel.
-
-Abhuday Tripathi · 16 November 2026
 
 ← All articles Groviadigi · 7 December 2026
 
@@ -1045,6 +1214,14 @@ Groviadigi case study: Custom CRM for Smart Sun Power
 
 ## More from the blog
 
+Custom website 8 min read 
+
+## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
+
+We replaced a cross-border CFO firm's WordPress site with a custom-coded one: 54 service pages in three practice hubs, SEO written into the code, no theme and no plugins. Here is what we kept, what we dropped and what we learned.
+
+Abhuday Tripathi · 14 December 2026
+
 Sales follow-ups 7 min read 
 
 ## How to track sales follow-ups without a CRM (and when you finally need one)
@@ -1060,14 +1237,6 @@ Automation cost 8 min read
 Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
 
 Abhuday Tripathi · 30 November 2026
-
-Data tools 7 min read 
-
-## How to merge duplicate leads from multiple spreadsheets into one master list
-
-Lists from Apollo, past campaigns and ad platforms kept overlapping. We built Data Sorter for a cross-border CFO firm: one master list, two checks on every upload, and a usage record per channel.
-
-Abhuday Tripathi · 16 November 2026
 
 ← All articles Groviadigi · 26 November 2026
 
@@ -1216,6 +1385,14 @@ Make: Pricing plans
 
 ## More from the blog
 
+Custom website 8 min read 
+
+## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
+
+We replaced a cross-border CFO firm's WordPress site with a custom-coded one: 54 service pages in three practice hubs, SEO written into the code, no theme and no plugins. Here is what we kept, what we dropped and what we learned.
+
+Abhuday Tripathi · 14 December 2026
+
 Sales follow-ups 7 min read 
 
 ## How to track sales follow-ups without a CRM (and when you finally need one)
@@ -1231,13 +1408,5 @@ Custom CRM 8 min read
 Smart Sun Power ran sales, surveys, installs and payments across WhatsApp, calls and spreadsheets. We built them a custom solar CRM. Here is what changed in the first three months, and what we would tell anyone thinking about a CRM.
 
 Abhuday Tripathi · 26 November 2026
-
-Data tools 7 min read 
-
-## How to merge duplicate leads from multiple spreadsheets into one master list
-
-Lists from Apollo, past campaigns and ad platforms kept overlapping. We built Data Sorter for a cross-border CFO firm: one master list, two checks on every upload, and a usage record per channel.
-
-Abhuday Tripathi · 16 November 2026
 
 ← All articles Groviadigi · 30 November 2026
