@@ -50,6 +50,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 ## News (AI and automation, updated daily)
 - Newsroom: https://www.groviadigi.in/news/
+- 2026-12-16: Small firms using AI are more likely to be hiring, US Chamber survey finds: https://www.groviadigi.in/news/us-chamber-small-business-ai-hiring/
 - 2026-12-15: WhatsApp starts blocking rival AI assistants in India, but business support bots can stay: https://www.groviadigi.in/news/whatsapp-ai-assistant-ban-india/
 - 2026-12-14: Microsoft tells Copilot Studio users to rebuild AI agent blocking rules by 23 December, or agents will only be watched: https://www.groviadigi.in/news/copilot-studio-agent-blocking-deadline/
 - 2026-12-11: Google brings its Gemini agent to Workspace business plans, with 'minis' that get their own work accounts: https://www.groviadigi.in/news/google-gemini-agent-minis-workspace/
@@ -59,7 +60,6 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 - 2026-12-05: EY survey: 99% of organisations using AI agents hit a problem or near miss in the past year: https://www.groviadigi.in/news/ey-survey-ai-agent-controls/
 - 2026-12-04: Salesforce and OpenAI launch ChatGPTforce, putting CRM work and always-on agents inside ChatGPT: https://www.groviadigi.in/news/salesforce-openai-chatgptforce-crm/
 - 2026-12-03: Zapier lets AI agents in Claude and ChatGPT build Zaps that keep running after the chat ends: https://www.groviadigi.in/news/zapier-agent-built-zaps-public-beta/
-- 2026-12-02: EU deadline arrives: AI tools must now mark the images, audio and text they generate: https://www.groviadigi.in/news/eu-ai-act-ai-content-marking-deadline/
 <!--/CONTENT-->
 
 ## Get started
