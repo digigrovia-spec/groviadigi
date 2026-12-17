@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://www.groviadigi.in/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.groviadigi.in/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority></url>
   <url><loc>https://www.groviadigi.in/get-started/</loc><lastmod>2026-11-26</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.groviadigi.in/services/</loc><lastmod>2026-11-26</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.groviadigi.in/work/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
@@ -8,8 +8,8 @@
   <url><loc>https://www.groviadigi.in/about/</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.groviadigi.in/testimonials/</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.groviadigi.in/faq/</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.groviadigi.in/blog/</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.groviadigi.in/news/</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.groviadigi.in/blog/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.groviadigi.in/news/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.groviadigi.in/privacy/</loc><lastmod>2026-11-26</lastmod><priority>0.3</priority></url>
   <url><loc>https://www.groviadigi.in/terms/</loc><lastmod>2026-11-26</lastmod><priority>0.3</priority></url>
   <url><loc>https://www.groviadigi.in/work/solar-crm-smart-sun-power/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
@@ -20,6 +20,7 @@
   <url><loc>https://www.groviadigi.in/blog/merge-duplicate-leads-master-list/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority><image:image><image:loc>https://www.groviadigi.in/images/blog/merge-duplicate-leads-master-list-banner.jpg</image:loc><image:title>Data Sorter: many contact lists merged into one master database</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/blog/seo-automation-with-human-review/</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority><image:image><image:loc>https://www.groviadigi.in/images/blog/seo-automation-banner.jpg</image:loc><image:title>Growth Center: SEO automation with a human review step</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/blog/social-media-dashboard-brand-consistency/</loc><lastmod>2026-11-14</lastmod><priority>0.7</priority><image:image><image:loc>https://www.groviadigi.in/images/blog/social-dashboard-banner.jpg</image:loc><image:title>A social media dashboard that keeps every creative on brand</image:title></image:image></url>
+  <url><loc>https://www.groviadigi.in/news/zoho-campaigns-ai-agents-whatsapp-india/</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority><image:image><image:loc>https://www.groviadigi.in/images/news/zoho-campaigns-ai-agents-whatsapp-india-banner.jpg</image:loc><image:title>A mail icon on a dark gradient, standing for email, SMS and WhatsApp campaigns prepared by AI agents</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/news/us-chamber-small-business-ai-hiring/</loc><lastmod>2026-12-16</lastmod><priority>0.5</priority><image:image><image:loc>https://www.groviadigi.in/images/news/us-chamber-small-business-ai-hiring-banner.jpg</image:loc><image:title>A chart icon on a dark gradient, standing for survey results on AI use and hiring in small businesses</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/news/whatsapp-ai-assistant-ban-india/</loc><lastmod>2026-12-15</lastmod><priority>0.5</priority><image:image><image:loc>https://www.groviadigi.in/images/news/whatsapp-ai-assistant-ban-india-banner.jpg</image:loc><image:title>A chat icon on a dark gradient, standing for the WhatsApp rule that blocks general-purpose AI assistants but allows business bots</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/news/copilot-studio-agent-blocking-deadline/</loc><lastmod>2026-12-14</lastmod><priority>0.5</priority><image:image><image:loc>https://www.groviadigi.in/images/news/copilot-studio-agent-blocking-deadline-banner.jpg</image:loc><image:title>A shield icon on a dark gradient, standing for security rules that stop AI agents taking unsafe actions</image:title></image:image></url>
