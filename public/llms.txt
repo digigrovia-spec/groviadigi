@@ -50,6 +50,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 ## News (AI and automation, updated daily)
 - Newsroom: https://www.groviadigi.in/news/
+- 2026-12-19: Warner Bros. Discovery puts AI agents on failed invoices, with a person approving every fix: https://www.groviadigi.in/news/warner-bros-ai-agents-invoice-errors/
 - 2026-12-18: BigCommerce launches Companion, an AI assistant that edits your store only after a person approves: https://www.groviadigi.in/news/bigcommerce-companion-ai-store-assistant/
 - 2026-12-17: Zoho opens its rebuilt Campaigns tool to all Indian businesses, with WhatsApp and AI agent access: https://www.groviadigi.in/news/zoho-campaigns-ai-agents-whatsapp-india/
 - 2026-12-16: Small firms using AI are more likely to be hiring, US Chamber survey finds: https://www.groviadigi.in/news/us-chamber-small-business-ai-hiring/
@@ -59,7 +60,6 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 - 2026-12-09: RSA survey: most firms need an hour or more to shut off a compromised AI agent, or cannot do it at all: https://www.groviadigi.in/news/rsa-ai-agent-access-revoke-survey/
 - 2026-12-08: Digits launches AI agents that do small-business bookkeeping, with accountants signing off: https://www.groviadigi.in/news/digits-ai-accounting-agents-smb/
 - 2026-12-07: FBI warns attackers now use AI agents to automate break-ins, and tells firms to automate their response: https://www.groviadigi.in/news/fbi-ai-agent-cyber-attacks-warning/
-- 2026-12-05: EY survey: 99% of organisations using AI agents hit a problem or near miss in the past year: https://www.groviadigi.in/news/ey-survey-ai-agent-controls/
 <!--/CONTENT-->
 
 ## Get started
