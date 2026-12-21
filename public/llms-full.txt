@@ -2,7 +2,7 @@
 
 > Business automation and custom software studio in Ajmer, Rajasthan, India. Custom CRMs, automation written in code (no Zapier or Make fees), custom software and apps, websites and consultancy, for businesses in India, US and UAE. Contact: hello@groviadigi.in, +91 93520 00935, https://www.groviadigi.in/get-started/
 
-Short summary: https://www.groviadigi.in/llms.txt. Updated 2026-12-19.
+Short summary: https://www.groviadigi.in/llms.txt. Updated 2026-12-21.
 
 
 ---
@@ -341,6 +341,165 @@ Next: Smart Sun Power, Solar CRM →
 
 ---
 
+# Cold Email Deliverability: Domains, Warm-up, DMARC (2027)
+URL: https://www.groviadigi.in/blog/cold-email-deliverability-domains-warm-up-dmarc/
+
+← Blog · Outbound automation 
+
+## Cold email at 10,000 a month without landing in spam: domains, warm-up and DMARC
+
+Most cold email that lands in spam is not badly written. It is badly sent. Here is the sending setup we built for a cross-border CFO firm, in the order we built it.
+
+AT 
+Abhuday Tripathi Founder, Groviadigi · 21 December 2026 
+
+8 min read 
+
+Short answer To send around 10,000 cold emails a month without landing in spam, spread the volume across several sending domains and mailboxes, set up SPF, DKIM and DMARC on every domain, and warm each mailbox up slowly before raising volume. After launch, keep lists clean, watch your spam complaint rate and make it easy to opt out. For a cross-border CFO firm we used 20 mailboxes on 10 authenticated domains, all warmed up before volume went up.
+
+## Why cold email lands in spam
+
+Most cold email that ends up in spam is not badly written. It is badly sent. Gmail, Outlook and Yahoo decide where a message goes before anyone reads a word of it, and they decide mostly on two things: can they prove the sender is who it claims to be, and how have people reacted to that sender’s mail before?
+
+When we built the outbound automation for a cross-border CFO firm, the plan was to send more than 10,000 cold emails a month to founders and finance leads in the US and India. At that volume, one careless setting does not cost you a few emails. It can cost you the domain. So we finished the sending setup before we wrote a single template.
+
+Here is what we set up, in the order we did it, and what we would tell anyone planning the same.
+
+The sending setup in numbers. Volume came last, not first. 
+
+## How many domains and mailboxes do you need for 10,000 emails a month?
+
+We used 20 mailboxes spread across 10 domains. That works out to roughly 500 emails per mailbox per month, or about 25 per mailbox on a working day. That is a volume a real person could plausibly send, which is the point.
+
+Spreading the load does two jobs. No single mailbox sends at a rate that looks like a machine, and if one domain picks up a poor reputation, the other nine keep working while you find out why.
+
+The usual advice, and ours, is to keep cold email off the domain your clients and staff use every day. Invoices, proposals and client replies should not share a reputation with prospecting. If a campaign goes wrong, you want the damage on a sending domain you can rest, not on the address your clients trust.
+
+An honest note: more domains is not a trick to send more. Extra domains spread risk. They do not hide poor targeting, and providers are good at spotting new look-alike domains that all send the same message.
+
+## SPF, DKIM and DMARC in plain English
+
+All three records, on all 10 domains. 
+These three DNS records are how a receiving server checks that your email is genuine. Every one of the firm’s 10 domains had all three in place before it sent anything.
+
+## SPF: who may send for this domain
+
+SPF is a list, published in your DNS, of the servers allowed to send mail for your domain. If a message claims to come from you but arrives from a server not on the list, it fails. Keep the record short: the SPF standard caps it at ten DNS lookups, and that limit arrives quickly when every tool you have ever tried is still listed.
+
+## DKIM: a signature that proves the message was not changed
+
+DKIM adds a digital signature to every email. The receiving server checks it against a public key in your DNS. If the signature matches, it knows the message came from your domain and was not altered on the way.
+
+## DMARC: what to do when a check fails
+
+DMARC ties the other two together. It tells receiving servers what to do with mail that fails the checks for your domain (let it through, quarantine it or reject it) and where to send reports about it. The standard is published as RFC 7489 .
+
+Start with a policy of p=none and read the reports for a couple of weeks. They show every server sending as your domain, including the ones you forgot about. Tighten the policy once you are sure your real mail passes.
+
+Why bother if you are not a big sender? Google’s email sender guidelines require SPF or DKIM from everyone sending to Gmail, and all three from anyone sending 5,000 or more messages a day. At 10,000 a month the firm was well below that line. We set up all three anyway, because cold email starts with less trust than any other mail, and authentication is the cheapest trust there is.
+
+## Warm-up: why new mailboxes start slowly
+
+A brand-new mailbox that sends 25 cold emails on its first day looks exactly like a spammer who bought a domain that morning. Providers have no history for it, so they are cautious.
+
+Warm-up builds that history. Each mailbox starts with a few emails a day and rises slowly over a few weeks, so providers see steady, normal behaviour and real replies before the volume arrives. For the firm, every mailbox was warmed up before volume went up, and that order mattered more than anything else here.
+
+Two things worth knowing. First, warm-up is not a one-off. A mailbox that goes quiet for a month and then sends at full speed can lose the trust it built. Second, warm-up cannot rescue a bad list. If people mark your email as spam, no amount of warm-up will undo it.
+
+The order we followed. Templates came after all of this. 
+
+## What keeps a domain healthy after launch?
+
+Authentication and warm-up get you into the inbox. What you send, and to whom, decides whether you stay there.
+
+## Clean lists, checked before every send
+
+Bounces hurt reputation, and so does emailing the same person twice from two mailboxes. Every new contact in the firm’s system was checked against one master list before it was bought or emailed. That protected the domains and saved data credits too. We explain how that list works in how to merge duplicate leads into one master list .
+
+## Watch the spam rate, not just the open rate
+
+Google asks senders to keep the spam rate reported in Postmaster Tools below 0.1% and never let it reach 0.3%. In plain numbers, three complaints in every thousand emails is the hard limit, and one in a thousand is already a warning. Open rates tell you less than they used to, because many email apps now load images automatically. Replies and complaints tell you more.
+
+## Timing, not pressure
+
+The firm’s sequence runs on fixed timing: Day 1, 4, 9 and 14. No fake deadlines and no ‘last chance’ subject lines. The gaps give people time to reply, and a calm tone gives them less reason to complain. A sixth chaser rarely wins a client and often earns a spam report.
+
+## An easy way out
+
+Every email should let people stop hearing from you, and you should act on it quickly. For recipients in the US, the FTC’s CAN-SPAM guide requires a working opt-out, honoured within 10 business days, and a valid postal address in the message. Google also asks bulk senders to offer one-click unsubscribe. Someone who can leave easily rarely reaches for the spam button.
+
+Same emails, very different chances of reaching the inbox. 
+
+## Where the replies go
+
+Reaching the inbox is only half the job. A reply that sits unread in mailbox 14 of 20 is a lost lead. In the firm’s setup every reply, meeting and outcome is written back into its existing Zoho CRM, next to its other leads, so each prospect has one status the whole team can see. We did not build the CRM. We connected our automation to it in code, with no Zapier or Make in the middle, so there is no monthly platform fee and no third party handling the firm’s lead data. If you are weighing that choice, our Zapier vs custom code cost comparison walks through the numbers.
+
+## What we learned
+
+Set up sending before writing copy. It is tempting to start with templates because they are the fun part. Domains, DNS records and warm-up take weeks, so they have to come first.
+
+Volume is earned, not configured. Any sending tool lets you type whatever daily limit you like. The mailbox providers decide what you can actually send.
+
+Relevance protects reputation. We split the firm’s audience into eight segments, each with its own message. Relevant email gets replies, and replies are what build a sender’s reputation over time.
+
+Be honest about whether you need any of this. If you want to email 50 people a month, you do not need 10 domains or any automation. A properly set-up normal mailbox and a spreadsheet will do. The setup above makes sense when the volume is real and steady.
+
+## Could this work for your business?
+
+If you already send cold email and replies are falling, start with the checks above: look up your domain’s SPF, DKIM and DMARC records, check your spam rate, and ask how clean your list really is. If you want outbound built and connected to the CRM you already use, see what we build and how we work , or book a free 15-minute call . If a few DNS fixes solve the problem, we will tell you that on the call.
+
+## Frequently asked questions
+How many cold emails can one mailbox send per day? There is no official number, and mailbox providers judge behaviour rather than a fixed count. In the setup we built, 20 mailboxes shared more than 10,000 emails a month, which is about 25 per mailbox on a working day. New mailboxes should start well below that and rise slowly during warm-up.
+Do I need DMARC for cold email? Google requires SPF or DKIM from everyone sending to Gmail, and SPF, DKIM and DMARC from anyone sending 5,000 or more messages a day. Even below that, setting up all three is cheap and gives cold email, which starts with little trust, the best chance of reaching the inbox. Start DMARC at p=none and tighten it once your reports look clean.
+How long does email warm-up take? Usually a few weeks. Each mailbox starts with a handful of emails a day and rises gradually while you watch replies and spam complaints. Warm-up only builds trust if the list and the message are good; it cannot fix a list that people mark as spam.
+Should I send cold email from my main business domain? We advise against it. Keep cold email on separate sending domains so that if a campaign hurts reputation, your invoices, proposals and client replies are not affected. Each sending domain still needs SPF, DKIM and DMARC of its own.
+Can cold email replies go into my CRM automatically? Yes. For a cross-border CFO firm we wrote every reply, meeting and outcome into its existing Zoho CRM, so each lead had one status. Groviadigi builds these connections in code, without Zapier or Make, and gives a fixed written quote after a free 15-minute call and a short consultancy.
+
+Groviadigi 
+
+## Want outbound that reaches the inbox?
+
+We build outbound automation in code you own: authenticated sending, clean lists and every reply recorded in your CRM. The first 15-minute call is free.
+
+Book a free 15-minute call → 
+
+## Sources and further reading
+Google Workspace Admin Help: Email sender guidelines 
+IETF RFC 7489: Domain-based Message Authentication, Reporting, and Conformance (DMARC) 
+IETF RFC 7208: Sender Policy Framework (SPF) 
+US Federal Trade Commission: CAN-SPAM Act compliance guide for business 
+
+## More from the blog
+
+Custom website 8 min read 
+
+## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
+
+We replaced a cross-border CFO firm's WordPress site with a custom-coded one: 54 service pages in three practice hubs, SEO written into the code, no theme and no plugins. Here is what we kept, what we dropped and what we learned.
+
+Abhuday Tripathi · 14 December 2026
+
+Sales follow-ups 7 min read 
+
+## How to track sales follow-ups without a CRM (and when you finally need one)
+
+You can track sales follow-ups well in a simple spreadsheet if every lead has an owner, a next action and a due date. Here is the setup we suggest, and the signs that tell you it is time for a CRM.
+
+Abhuday Tripathi · 7 December 2026
+
+Automation cost 8 min read 
+
+## Zapier vs custom code automation: which is cheaper over 12 months?
+
+Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
+
+Abhuday Tripathi · 30 November 2026
+
+← All articles Groviadigi · 21 December 2026
+
+
+---
+
 # How to Merge Duplicate Leads From Spreadsheets (2027)
 URL: https://www.groviadigi.in/blog/merge-duplicate-leads-master-list/
 
@@ -456,6 +615,14 @@ Gmail Help: Email sender guidelines
 
 ## More from the blog
 
+Outbound automation 8 min read 
+
+## Cold email at 10,000 a month without landing in spam: domains, warm-up and DMARC
+
+How we set up 20 mailboxes on 10 authenticated domains so a cross-border CFO firm could send more than 10,000 cold emails a month without losing its inbox placement.
+
+Abhuday Tripathi · 21 December 2026
+
 Custom website 8 min read 
 
 ## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
@@ -471,14 +638,6 @@ Sales follow-ups 7 min read
 You can track sales follow-ups well in a simple spreadsheet if every lead has an owner, a next action and a due date. Here is the setup we suggest, and the signs that tell you it is time for a CRM.
 
 Abhuday Tripathi · 7 December 2026
-
-Automation cost 8 min read 
-
-## Zapier vs custom code automation: which is cheaper over 12 months?
-
-Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
-
-Abhuday Tripathi · 30 November 2026
 
 ← All articles Groviadigi · 16 November 2026
 
@@ -625,6 +784,14 @@ W3C: Web Content Accessibility Guidelines (WCAG) overview
 
 ## More from the blog
 
+Outbound automation 8 min read 
+
+## Cold email at 10,000 a month without landing in spam: domains, warm-up and DMARC
+
+How we set up 20 mailboxes on 10 authenticated domains so a cross-border CFO firm could send more than 10,000 cold emails a month without losing its inbox placement.
+
+Abhuday Tripathi · 21 December 2026
+
 Sales follow-ups 7 min read 
 
 ## How to track sales follow-ups without a CRM (and when you finally need one)
@@ -640,14 +807,6 @@ Automation cost 8 min read
 Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
 
 Abhuday Tripathi · 30 November 2026
-
-Custom CRM 8 min read 
-
-## From WhatsApp chats to a custom solar CRM: what changed in 3 months
-
-Smart Sun Power ran sales, surveys, installs and payments across WhatsApp, calls and spreadsheets. We built them a custom solar CRM. Here is what changed in the first three months, and what we would tell anyone thinking about a CRM.
-
-Abhuday Tripathi · 26 November 2026
 
 ← All articles Groviadigi · 14 December 2026
 
@@ -757,6 +916,14 @@ Google Search Central: Sitemaps overview
 
 ## More from the blog
 
+Outbound automation 8 min read 
+
+## Cold email at 10,000 a month without landing in spam: domains, warm-up and DMARC
+
+How we set up 20 mailboxes on 10 authenticated domains so a cross-border CFO firm could send more than 10,000 cold emails a month without losing its inbox placement.
+
+Abhuday Tripathi · 21 December 2026
+
 Custom website 8 min read 
 
 ## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
@@ -772,14 +939,6 @@ Sales follow-ups 7 min read
 You can track sales follow-ups well in a simple spreadsheet if every lead has an owner, a next action and a due date. Here is the setup we suggest, and the signs that tell you it is time for a CRM.
 
 Abhuday Tripathi · 7 December 2026
-
-Automation cost 8 min read 
-
-## Zapier vs custom code automation: which is cheaper over 12 months?
-
-Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
-
-Abhuday Tripathi · 30 November 2026
 
 ← All articles Groviadigi · 15 November 2026
 
@@ -878,6 +1037,14 @@ Groviadigi blog: SEO automation with human review
 
 ## More from the blog
 
+Outbound automation 8 min read 
+
+## Cold email at 10,000 a month without landing in spam: domains, warm-up and DMARC
+
+How we set up 20 mailboxes on 10 authenticated domains so a cross-border CFO firm could send more than 10,000 cold emails a month without losing its inbox placement.
+
+Abhuday Tripathi · 21 December 2026
+
 Custom website 8 min read 
 
 ## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
@@ -893,14 +1060,6 @@ Sales follow-ups 7 min read
 You can track sales follow-ups well in a simple spreadsheet if every lead has an owner, a next action and a due date. Here is the setup we suggest, and the signs that tell you it is time for a CRM.
 
 Abhuday Tripathi · 7 December 2026
-
-Automation cost 8 min read 
-
-## Zapier vs custom code automation: which is cheaper over 12 months?
-
-Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
-
-Abhuday Tripathi · 30 November 2026
 
 ← All articles Groviadigi · 14 November 2026
 
@@ -1050,6 +1209,14 @@ Google Docs Editors Help: TODAY function
 
 ## More from the blog
 
+Outbound automation 8 min read 
+
+## Cold email at 10,000 a month without landing in spam: domains, warm-up and DMARC
+
+How we set up 20 mailboxes on 10 authenticated domains so a cross-border CFO firm could send more than 10,000 cold emails a month without losing its inbox placement.
+
+Abhuday Tripathi · 21 December 2026
+
 Custom website 8 min read 
 
 ## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
@@ -1065,14 +1232,6 @@ Automation cost 8 min read
 Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
 
 Abhuday Tripathi · 30 November 2026
-
-Custom CRM 8 min read 
-
-## From WhatsApp chats to a custom solar CRM: what changed in 3 months
-
-Smart Sun Power ran sales, surveys, installs and payments across WhatsApp, calls and spreadsheets. We built them a custom solar CRM. Here is what changed in the first three months, and what we would tell anyone thinking about a CRM.
-
-Abhuday Tripathi · 26 November 2026
 
 ← All articles Groviadigi · 7 December 2026
 
@@ -1214,6 +1373,14 @@ Groviadigi case study: Custom CRM for Smart Sun Power
 
 ## More from the blog
 
+Outbound automation 8 min read 
+
+## Cold email at 10,000 a month without landing in spam: domains, warm-up and DMARC
+
+How we set up 20 mailboxes on 10 authenticated domains so a cross-border CFO firm could send more than 10,000 cold emails a month without losing its inbox placement.
+
+Abhuday Tripathi · 21 December 2026
+
 Custom website 8 min read 
 
 ## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
@@ -1229,14 +1396,6 @@ Sales follow-ups 7 min read
 You can track sales follow-ups well in a simple spreadsheet if every lead has an owner, a next action and a due date. Here is the setup we suggest, and the signs that tell you it is time for a CRM.
 
 Abhuday Tripathi · 7 December 2026
-
-Automation cost 8 min read 
-
-## Zapier vs custom code automation: which is cheaper over 12 months?
-
-Zapier is cheaper for a few small workflows. Custom code wins when runs, steps and people grow. How to work out the 12-month cost for your own business.
-
-Abhuday Tripathi · 30 November 2026
 
 ← All articles Groviadigi · 26 November 2026
 
@@ -1385,6 +1544,14 @@ Make: Pricing plans
 
 ## More from the blog
 
+Outbound automation 8 min read 
+
+## Cold email at 10,000 a month without landing in spam: domains, warm-up and DMARC
+
+How we set up 20 mailboxes on 10 authenticated domains so a cross-border CFO firm could send more than 10,000 cold emails a month without losing its inbox placement.
+
+Abhuday Tripathi · 21 December 2026
+
 Custom website 8 min read 
 
 ## Rebuilding a 54-service website without WordPress: what we kept and what we dropped
@@ -1400,13 +1567,5 @@ Sales follow-ups 7 min read
 You can track sales follow-ups well in a simple spreadsheet if every lead has an owner, a next action and a due date. Here is the setup we suggest, and the signs that tell you it is time for a CRM.
 
 Abhuday Tripathi · 7 December 2026
-
-Custom CRM 8 min read 
-
-## From WhatsApp chats to a custom solar CRM: what changed in 3 months
-
-Smart Sun Power ran sales, surveys, installs and payments across WhatsApp, calls and spreadsheets. We built them a custom solar CRM. Here is what changed in the first three months, and what we would tell anyone thinking about a CRM.
-
-Abhuday Tripathi · 26 November 2026
 
 ← All articles Groviadigi · 30 November 2026

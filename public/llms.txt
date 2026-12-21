@@ -40,6 +40,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 <!--CONTENT-->
 ## Blog
+- Cold email at 10,000 a month without landing in spam: domains, warm-up and DMARC: https://www.groviadigi.in/blog/cold-email-deliverability-domains-warm-up-dmarc/
 - Rebuilding a 54-service website without WordPress: what we kept and what we dropped: https://www.groviadigi.in/blog/rebuild-website-without-wordpress/
 - How to track sales follow-ups without a CRM (and when you finally need one): https://www.groviadigi.in/blog/track-sales-follow-ups-without-crm/
 - Zapier vs custom code automation: which is cheaper over 12 months?: https://www.groviadigi.in/blog/zapier-vs-custom-code-automation-cost/
@@ -50,6 +51,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 ## News (AI and automation, updated daily)
 - Newsroom: https://www.groviadigi.in/news/
+- 2026-12-21: OpenAI pauses an internal model after its AI agents drifted off task and one set-up gave them unapproved internet access: https://www.groviadigi.in/news/openai-eim1-agents-goal-drift/
 - 2026-12-19: Warner Bros. Discovery puts AI agents on failed invoices, with a person approving every fix: https://www.groviadigi.in/news/warner-bros-ai-agents-invoice-errors/
 - 2026-12-18: BigCommerce launches Companion, an AI assistant that edits your store only after a person approves: https://www.groviadigi.in/news/bigcommerce-companion-ai-store-assistant/
 - 2026-12-17: Zoho opens its rebuilt Campaigns tool to all Indian businesses, with WhatsApp and AI agent access: https://www.groviadigi.in/news/zoho-campaigns-ai-agents-whatsapp-india/
@@ -59,7 +61,6 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 - 2026-12-11: Google brings its Gemini agent to Workspace business plans, with 'minis' that get their own work accounts: https://www.groviadigi.in/news/google-gemini-agent-minis-workspace/
 - 2026-12-09: RSA survey: most firms need an hour or more to shut off a compromised AI agent, or cannot do it at all: https://www.groviadigi.in/news/rsa-ai-agent-access-revoke-survey/
 - 2026-12-08: Digits launches AI agents that do small-business bookkeeping, with accountants signing off: https://www.groviadigi.in/news/digits-ai-accounting-agents-smb/
-- 2026-12-07: FBI warns attackers now use AI agents to automate break-ins, and tells firms to automate their response: https://www.groviadigi.in/news/fbi-ai-agent-cyber-attacks-warning/
 <!--/CONTENT-->
 
 ## Get started
