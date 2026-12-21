@@ -375,7 +375,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .sec-head,.contact-grid{grid-template-columns:1fr}
   .indent{margin-left:0}
   .stats{grid-template-columns:1fr 1fr 1fr;gap:12px}
-  .stat small{font-size:12px}
+  .stat small{font-size:14px}
   .intro-top span:last-child{display:none}
   .clocks{flex-direction:row;gap:16px 28px;flex-wrap:wrap}
   .clocks .eyebrow{width:100%}
@@ -415,6 +415,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .work{height:auto}.work-sticky{position:relative;height:auto}
   .cards{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad)}
   .card{scroll-snap-align:center}
+  .rv,.split .w>span{opacity:1;transform:none}   /* content is simply there: no fade or slide */
 }
 
 /* lite mode (low-end devices): cheaper paint, no backdrop blur, lighter card shadows */
@@ -567,6 +568,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
 /* What we do: promo video beside the intro (promo.js plays it muted while on screen) */
 .svc-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-bottom:clamp(36px,6vh,64px)}
 .svc-intro .sec-head{margin-bottom:0}
+.svc-intro:not(:has(.promo)){grid-template-columns:1fr}
 .promo{margin:0;min-width:0}
 .promo-frame{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:22px;padding:2px;background:linear-gradient(135deg,#3478FF,#8A49EA 55%,#FFAF57);box-shadow:0 34px 80px -34px rgba(52,120,255,.6),0 18px 40px -28px rgba(138,73,234,.55);isolation:isolate}
 .promo-frame video{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover;display:block;border-radius:20px;background:#0D0B26;cursor:pointer}
@@ -601,3 +603,144 @@ img.cs-client-logo[src*="smart-sun"]{width:78px}
 .form-legal{grid-column:1/-1;font-size:12.5px;line-height:1.5;margin:4px 0 0;opacity:.8}
 .form .form-legal{color:#B9B6DA}.form .form-legal a{color:#fff}
 .lform .form-legal a{color:var(--ink)}
+
+/* ===== Lower sections, editorial pass (Dec 2026) =====
+   Numbered rows with dividers, darker and larger support text, sticky section labels on wide screens. */
+.sec .lede{color:var(--ink-700)}
+.phase p{color:var(--ink-700);font-size:16.5px;line-height:1.6}
+.phase small{color:var(--ink-500)}
+.svc p{color:var(--ink-700);font-size:17px}
+
+/* why: numbered rows */
+.why-rows{list-style:none;border-top:1px solid var(--ink);counter-reset:none}
+.why-rows .why{display:grid;grid-template-columns:clamp(64px,9vw,132px) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,3vw,48px);align-items:baseline;padding:clamp(22px,3.2vh,34px) 0;border-bottom:1px solid var(--line);background:none;border-radius:0}
+.why-rows .why-n{font-size:clamp(30px,3.6vw,52px);font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.why-rows .why h3{font-size:clamp(21px,2.1vw,30px);line-height:1.15;letter-spacing:-.03em;font-weight:700}
+.why-rows .why p{color:var(--ink-700);font-size:17px;line-height:1.6;max-width:56ch}
+
+/* comparison */
+.vs-wrap{margin-top:clamp(48px,8vh,88px)}
+.vs-title{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.025em;margin-bottom:16px;max-width:32ch}
+.vs-wrap .vs{margin-top:0;border-radius:18px}
+.vs-row{grid-template-columns:minmax(120px,.8fr) 1fr 1fr;font-size:16.5px;padding:18px clamp(16px,2.4vw,28px)}
+.vs-row p{color:var(--ink-700)}
+.vs-row p:not(.us)::before{content:"– ";color:var(--ink-400)}
+.vs-row p.us::before{content:"✓ ";color:var(--violet)}
+.vs-head{font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.vs-head span{font-weight:700;color:var(--ink-500)}
+
+/* proof strip */
+.why-proof{margin-top:clamp(36px,6vh,64px);padding:clamp(20px,3vw,32px);border-radius:20px;background:var(--night);color:#C9C6E6;display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,40px);align-items:center;font-size:17px;line-height:1.55;background-image:radial-gradient(60% 120% at 100% 0%,rgba(138,73,234,.35),transparent 70%)}
+.why-proof-n{font-size:clamp(44px,6vw,84px);font-weight:700;letter-spacing:-.05em;line-height:1;color:#fff}
+.why-proof .link-arrow{color:#fff;opacity:.9;margin-left:4px}
+
+/* testimonial + signed results */
+.testi{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2vw,24px)}
+.quote-card{border-left:0;position:relative;padding:clamp(28px,4vw,56px);padding-top:clamp(56px,7vw,88px)}
+.quote-card::before{content:"“";position:absolute;top:clamp(4px,1vw,12px);left:clamp(22px,3.6vw,50px);font-size:clamp(96px,11vw,150px);line-height:1;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.quote-card blockquote{font-size:clamp(21px,2.2vw,30px);line-height:1.38;letter-spacing:-.02em}
+.results-card h3{font-size:clamp(22px,2vw,28px)}
+.results{display:grid;gap:0;margin:6px 0 4px;border-top:1px solid rgba(255,255,255,.14)}
+.results div{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.results dt{font-size:clamp(34px,3.6vw,52px);font-weight:700;letter-spacing:-.045em;line-height:1.05;color:#fff}
+.results dd{color:#C9C6E6;font-size:15.5px;margin-top:4px}
+.results-card>p:not(.eyebrow){font-size:15.5px}
+
+/* about: fact rows */
+.about-facts{grid-template-columns:repeat(4,1fr);margin:0}
+.about-facts>div{background:#fff;padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+.about-facts dt{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--violet-600)}
+.about-facts dd{display:flex;flex-direction:column;gap:4px}
+.about-facts b{font-size:clamp(21px,2vw,28px);letter-spacing:-.03em;line-height:1.15}
+.about-facts span{color:var(--ink-700);font-size:15.5px}
+@media (max-width:1000px){.about-facts{grid-template-columns:1fr 1fr}}
+
+/* faq: questions beside the "ask" box */
+.faq-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.faq-layout .ask{margin-top:0;position:sticky;top:calc(var(--nav-h) + 24px)}
+.faq-layout .ask.lform{grid-template-columns:1fr}
+.faq .ans p{color:var(--ink-700);font-size:17px;line-height:1.65}
+.faq summary{padding:22px 0}
+
+@media (max-width:900px){
+  .why-rows .why{grid-template-columns:56px 1fr}
+  .why-rows .why p{grid-column:2}
+  .faq-layout{grid-template-columns:1fr}
+  .faq-layout .ask{position:relative;top:auto}
+  .faq-layout .ask.lform{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .why-rows .why{grid-template-columns:1fr;gap:6px}
+  .why-rows .why p{grid-column:1}
+  .why-rows .why-n{font-size:26px}
+  .vs-row{grid-template-columns:1fr;gap:4px}
+  .vs-head{display:none}
+  .vs-row p:not(.us)::before{content:"Zapier, Make or n8n Cloud: ";font-weight:600;color:var(--ink-500)}
+  .vs-row p.us::before{content:"Groviadigi: ";color:var(--violet-600)}
+  .vs-row span{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-500)}
+  .why-proof{grid-template-columns:1fr}
+  .about-facts{grid-template-columns:1fr}
+  .faq-layout .ask.lform{grid-template-columns:1fr}
+}
+.vs-note{margin-top:12px;font-size:14.5px;color:var(--ink-500);max-width:70ch}
+@media (max-width:900px){.testi{grid-template-columns:1fr}}
+/* work: illustrative-footage note and pause control */
+.work-top{align-items:flex-start;gap:16px}
+.work-top-l{display:flex;flex-direction:column;gap:6px;min-width:0}
+.work-top-r{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.work-note{font-size:13.5px;color:#C9C6E6;max-width:46ch;line-height:1.45}
+.work-pause{font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 16px;cursor:pointer;position:relative;z-index:5}
+.work-pause:hover{background:rgba(255,255,255,.16)}
+.work-pause:focus-visible{outline:2px solid #FFAF57;outline-offset:3px}
+@media (max-width:560px){.work-top{flex-direction:column}.work-top-r{justify-content:flex-start}}
+
+/* Prototype clips (Dec 2026): illustrative, sample data */
+.demos .demo-bar{display:flex;justify-content:flex-end;margin:8px 0 18px}
+.demo-all{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1px solid rgba(13,11,38,.18);border-radius:999px;padding:9px 16px;cursor:pointer}
+.demo-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.demo figure{margin:0}
+.demo-media{position:relative;border-radius:16px;overflow:hidden;background:#0D0B26;aspect-ratio:8/5;box-shadow:0 24px 50px -28px rgba(13,11,38,.55)}
+.demo-video{display:block;width:100%;height:100%;object-fit:cover}
+.demo-btn{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(13,11,38,.78);cursor:pointer;display:grid;place-items:center}
+.demo-btn span{width:0;height:0;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.demo-btn[aria-pressed="true"] span{width:12px;height:14px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%)}
+.demo-btn:focus-visible,.demo-all:focus-visible{outline:3px solid #FFAF57;outline-offset:3px}
+.demo figcaption{padding:12px 2px 0}
+.demo figcaption b{display:block;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.demo figcaption span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--muted,#55536E)}
+@media (max-width:900px){.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.demo-grid{grid-template-columns:1fr;gap:26px}}
+
+/* Prototypes section: link to the clickable versions */
+.demos .demo-bar{flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.demo-try{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:linear-gradient(90deg,#3478FF,#8A49EA);color:#fff;font-weight:700;text-decoration:none}
+.demo-try:hover{filter:brightness(1.08)}
+.demo-try:focus-visible{outline:3px solid #FFAF57;outline-offset:3px}
+/* phones: larger form labels, consent text and 44px project chips (measured at 320–430 CSS px) */
+@media (max-width:640px){
+  .form label,.lform label{font-size:15px}
+  .form .chip-title,.lform .chip-title{font-size:15px}
+  .form .chip span,.lform .chip span{min-height:44px;display:inline-flex;align-items:center}
+  .form-legal{font-size:14px;line-height:1.7}
+  .wa-label{font-size:15px}
+}
+/* homepage prototype teaser: six labelled links instead of six video cards (clips live on /prototypes/) */
+.demo-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.demo-list a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border:1px solid rgba(13,11,38,.12);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.demo-list a:hover{border-color:#8A49EA;box-shadow:0 12px 28px -20px rgba(52,120,255,.6)}
+.demo-list a:focus-visible{outline:3px solid #FFAF57;outline-offset:3px}
+.demo-list b{font-size:17px;letter-spacing:-.01em}
+.demo-list span{font-size:15px;line-height:1.5;color:var(--muted,#55536E)}
+.demo-cta{margin:20px 0 0}
+@media (max-width:900px){.demo-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.demo-list{grid-template-columns:1fr;gap:10px}.demo-list a{padding:14px 16px}}
+@media (prefers-reduced-motion:reduce){.demo-list a{transition:none}}
+
+/* phones: readable intro offers and process footnotes (wording unchanged) */
+@media (max-width:560px){.stat small{font-size:15px;max-width:none}.phase small{font-size:14.5px;line-height:1.5}}
+/* phones: the stat number never shrinks below its own width, so "3 months" cannot run into its text (seen at 320 to 390 px) */
+@media (max-width:560px){.stat b{flex-shrink:0}}
+/* mobile menu: scales with screen height and scrolls when it does not fit, so the last link stays reachable */
+.mobile-menu{overflow-y:auto;overscroll-behavior:contain}
+.mobile-menu nav a{font-size:clamp(26px,min(10vw,7.2vh),56px)}
+@media (max-height:600px){.mobile-menu{justify-content:flex-start;gap:24px;padding-top:calc(var(--nav-h) + 12px)}.mobile-menu nav{gap:2px}}

@@ -6,6 +6,20 @@
    page keeps the plain HTML cards. */
 (() => {
   const THREE_URL = '/vendor/three-r128.min.js';
+  // Scroll-aware idle wait: html2canvas copies the page for every card, so captures run between scrolls.
+  let lastScroll = 0;
+  addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true });
+  const idleGap = (maxWait = 20000) => new Promise(res => {
+    const t0 = performance.now();
+    const tick = () => {
+      const still = performance.now() - lastScroll > 250;
+      if (still || performance.now() - t0 > maxWait) {
+        if (window.requestIdleCallback) requestIdleCallback(() => res(), { timeout: 400 }); else setTimeout(res, 16);
+      } else setTimeout(tick, 120);
+    };
+    tick();
+  });
+  window.GroviaIdleGap = idleGap;
   const H2C_URL = '/vendor/html2canvas-1.4.1.min.js';
   const load = src => new Promise((ok, fail) => {
     if ([...document.scripts].some(s => s.src === src)) return ok();
@@ -112,7 +126,7 @@
       const textures = [];
       const scale = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1));
       // html2canvas finds the text baseline with a test <img>; the page sets img{display:block},
-      // which throws that off and drops every line of text a few pixels (the +28% badge text fell
+      // which throws that off and drops every line of text a few pixels (the badge text fell
       // out of its pill). Undo the rule only while capturing. The one <img> on the page sits absolutely
       // positioned in the blog card, so switching it to inline moves nothing.
       const fix = document.createElement("style");
@@ -135,7 +149,7 @@
         tex.minFilter = T.LinearMipmapLinearFilter;
         tex.generateMipmaps = true;
         textures.push(tex);
-        await new Promise(r => setTimeout(r, 16));       // let the page draw a frame between cards
+        await idleGap();       // each capture blocks the main thread ~100ms: run the next one only while nobody is scrolling
       }
       } finally { fix.remove(); }
       const old = this.textures; this.textures = textures;

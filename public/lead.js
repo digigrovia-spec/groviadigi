@@ -6,8 +6,13 @@
    an Apps Script for a Google Sheet, etc.). Each lead is POSTed there as JSON.
    Google Sheet setup: paste Website_build/google-sheet-code.gs into the Sheet's Apps Script, deploy it as a
    Web App and put its URL in LEAD_ENDPOINT (steps in Website_build/LEADS_GOOGLE_SHEET.md).
-   While it is empty, the form opens a pre-filled email to hello@groviadigi.in instead. */
+   While it is empty, the form opens a pre-filled email to hello@groviadigi.in instead.
+
+   CRM FIRST (22 Dec 2026): every lead goes straight to the Groviadigi CRM (CRM_ENDPOINT, crm.groviadigi.in).
+   Only if the CRM cannot be reached does the lead go to the Google Sheet (LEAD_ENDPOINT), and only if that
+   fails too does the visitor's email app open with the details. */
 (() => {
+  const CRM_ENDPOINT = 'https://crm.groviadigi.in/api/hooks/website';   // the CRM (CRM/lib/intake.js); empty = Sheet only
   const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzCIUT5LqECMmocvN1eSujFjjReNGRZJXP2tQfhYyxFXeCjtJZz2rqSmayCyKKRlAbi/exec';   // Google Sheet web app (Website_build/google-sheet-code.gs)
   const SHEET_SECRET = 'grovia-forms-2026';   // same as SECRET_KEY in google-sheet-code.gs (only stops casual spam: it is visible in the page)
   const FORM_NAMES = { landing: 'Landing Page Form', contact: 'Contact Form', question: 'Ask a Question' };
@@ -65,14 +70,31 @@
       // tell Google Tag Manager a lead was submitted (form name only, no personal details)
       (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', lead_form: form.dataset.lead, lead_need: data.need || '' });
       if (window.fbq) window.fbq('track', 'Lead');   // Meta Pixel, only present after marketing consent (consent.js)
-      if (!LEAD_ENDPOINT) {
+      if (!CRM_ENDPOINT && !LEAD_ENDPOINT) {
         emailDraft(form, data);
         say(note, 'Thanks. Your email app should open with the details filled in. If it doesn’t, write to ' + EMAIL + '.', 'ok');
         return;
       }
       btn && (btn.disabled = true);
       say(note, 'Sending…', '');
+      // 1) the CRM: up to 2 tries, 8 seconds each; a refusal for bad input is not retried
+      const toCrm = async () => {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          if (attempt) await new Promise(r => setTimeout(r, 1500));
+          const ctl = 'AbortController' in window ? new AbortController() : null, t = ctl && setTimeout(() => ctl.abort(), 8000);
+          try {
+            const r = await fetch(CRM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), signal: ctl ? ctl.signal : undefined });
+            const j = await r.json().catch(() => ({}));
+            if (r.ok && j.result === 'success') return true;
+            if (r.status >= 400 && r.status < 500 && r.status !== 429) return false;
+          } catch (e) { /* offline, blocked or timed out: try again, then the Sheet */ } finally { t && clearTimeout(t); }
+        }
+        return false;
+      };
       try {
+        if (CRM_ENDPOINT && await toCrm()) { form.reset(); say(note, form.dataset.ok || 'Thanks. We’ll reply within one working day.', 'ok'); return; }
+        if (!LEAD_ENDPOINT) throw new Error('lead not saved');
+        // 2) backup: the Google Sheet
         if (/script.google(usercontent)?.com/.test(LEAD_ENDPOINT)) {
           // Google Apps Script (Google Sheet): send as plain text so the browser makes a simple request.
           // Apps Script replies with JSON ({"result":"success"}), which the browser can read after the redirect.

@@ -1,0 +1,42 @@
+/* /prototypes/ hub. Brand palette; each card carries the accent of its prototype. */
+body{background:#0D0B26;color:#E9E7F8}
+.hub-head{max-width:1080px;margin:0 auto;padding:clamp(36px,7vw,80px) max(20px,env(safe-area-inset-left)) 24px}
+.hub-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px;margin-bottom:clamp(28px,5vw,48px)}
+.kicker{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FFAF57}
+.hub-head h1{margin:0 0 16px;font-size:clamp(30px,5vw,50px);line-height:1.08;letter-spacing:-.02em;color:#fff;max-width:18ch}
+.lede{margin:0;max-width:62ch;font-size:clamp(16px,1.6vw,18px);line-height:1.6;color:#C9C6E4}
+.hub-main{max-width:1080px;margin:0 auto;padding:12px max(20px,env(safe-area-inset-left)) 64px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card a{--c:#3478FF;position:relative;display:flex;flex-direction:column;height:100%;padding:24px 22px 22px;border-radius:18px;background:#17153A;border:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none;overflow:hidden;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.card a::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
+.card a:hover,.card a:focus-visible{transform:translateY(-3px);border-color:var(--c);background:#1C1A44}
+.t-call a{--c:#22C27A}.t-growth a{--c:#FFAF57}.t-review a{--c:#9B6CF0}.t-content a{--c:#FF7A45}.t-team a{--c:#2CC6D9}.t-books a{--c:#D9B45A}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+.card h2{margin:0 0 8px;font-size:22px;color:#fff;letter-spacing:-.01em}
+.card p{margin:0 0 20px;color:#BEBBDA;line-height:1.55;flex:1}
+.try{font-weight:800;color:#fff;font-size:14.5px}
+.limits{margin-top:48px;padding:28px clamp(20px,4vw,36px);border-radius:18px;background:#141236;border:1px solid rgba(255,255,255,.08)}
+.limits h2{margin:0 0 12px;font-size:20px;color:#fff}
+.limits ul{margin:0;padding-left:20px;color:#C9C6E4;line-height:1.6;max-width:72ch}
+.limits li{margin:6px 0}
+.cta{margin:22px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:linear-gradient(90deg,#3478FF,#8A49EA);color:#fff;font-weight:800;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.hub-foot{text-align:center;padding:24px 16px 40px;color:#8F8CB0;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.card a{transition:none}.card a:hover{transform:none}}
+/* clips on the cards */
+.clipbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 16px}
+.clipbar p{margin:0;flex:1 1 320px;color:#BEBBDA;font-size:15px;line-height:1.55}
+.clip-all{font:inherit;font-size:14px;font-weight:700;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.card{display:flex;flex-direction:column}
+.card .clip{position:relative;aspect-ratio:8/5;border-radius:18px 18px 0 0;overflow:hidden;background:#0D0B26;border:1px solid rgba(255,255,255,.08);border-bottom:0}
+.card .clip video{display:block;width:100%;height:100%;object-fit:cover}
+.card .clip + a{border-radius:0 0 18px 18px;flex:1}
+.card .clip + a::before{display:none}
+.card .clip::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c,#3478FF)}
+.clip-btn{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(13,11,38,.8);cursor:pointer;display:grid;place-items:center}
+.clip-btn span{width:0;height:0;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.clip-btn[aria-pressed="true"] span{width:12px;height:14px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%)}
+.clip-btn:focus-visible,.clip-all:focus-visible{outline:3px solid #FFAF57;outline-offset:3px}
+.t-call{--c:#22C27A}.t-growth{--c:#FFAF57}.t-review{--c:#9B6CF0}.t-content{--c:#FF7A45}.t-team{--c:#2CC6D9}.t-books{--c:#D9B45A}
+.card .clip + a:hover,.card .clip + a:focus-visible{transform:none}

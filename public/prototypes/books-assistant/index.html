@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Books assistant prototype (sample data) | Groviadigi</title>
+<meta name="description" content="Try a sample books assistant: it answers from sample books, checks debits equal credits and drafts a journal entry that posts only after approval.">
+<link rel="canonical" href="https://www.groviadigi.in/prototypes/books-assistant/">
+<meta property="og:title" content="Books assistant prototype (sample data) | Groviadigi">
+<meta property="og:description" content="Try a sample books assistant: it answers from sample books, checks debits equal credits and drafts a journal entry that posts only after approval.">
+<meta property="og:url" content="https://www.groviadigi.in/prototypes/books-assistant/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.groviadigi.in/assets/og.png">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/prototypes/shared/demo.css">
+<link rel="stylesheet" href="app.css">
+<script src="/prototypes/shared/demo.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-banner" role="region" aria-label="Demo notice"><span class="demo-pill">Demo</span><span class="msg">Sample data. Your changes stay on this page until you reload or reset. Nothing is stored, sent or connected.</span><a href="/prototypes/">All prototypes</a><button type="button" data-demo="about" aria-expanded="false" aria-controls="demoAbout">What this demo can't do</button><button type="button" data-demo="reset">Reset demo</button></div>
+<section id="demoAbout" class="demo-about" hidden><h2>About this demo</h2><ul>
+<li>The company, customers and figures are invented. The books are a small sample, not a full set of accounts.</li>
+<li>The assistant matches your words to a fixed set of sample questions. It is not a general chatbot and does not give accounting or tax advice.</li>
+<li>It can prepare only three kinds of entry: December rent, a receipt from a customer, and an office expense.</li>
+<li>Writes go to a sample ledger in this browser tab only. It is not connected to any accounting software, bank or file.</li>
+<li>Reloading the page or "Reset demo" puts the books back to the start.</li>
+</ul></section>
+
+<header class="ba-head">
+  <div class="ba-head-in">
+    <div class="ba-id">
+      <span class="ba-mark" aria-hidden="true"></span>
+      <div>
+        <p class="ba-eyebrow">Books assistant · Brightwater Traders (fictional company)</p>
+        <h1>Ask the books. Approve before anything is written.</h1>
+      </div>
+    </div>
+    <p class="ba-scope"><span class="lock" aria-hidden="true"></span>Writes go to a sample ledger in your browser tab only</p>
+  </div>
+</header>
+
+<div class="viewtabs" role="group" aria-label="Choose a view">
+  <button type="button" id="vt-chat" aria-controls="chatPane" aria-pressed="true">Conversation</button>
+  <button type="button" id="vt-books" aria-controls="booksPane" aria-pressed="false">Books <span id="vtTie" class="vt-tie">balanced</span></button>
+</div>
+
+<main id="main" tabindex="-1" class="ba-main">
+  <section id="chatPane" class="chat" aria-labelledby="chatH">
+    <h2 id="chatH" class="sr-only">Conversation with the assistant</h2>
+    <div id="log" class="log"></div>
+    <div class="composer">
+      <div class="suggest" id="suggest" role="group" aria-label="Suggested questions"></div>
+      <form id="ask" class="ask" autocomplete="off">
+        <label for="q" class="sr-only">Ask about the sample books</label>
+        <button type="button" class="btn sugg-toggle" id="suggToggle" aria-controls="suggest" aria-expanded="false">Suggestions</button>
+        <input id="q" type="text" placeholder="Ask about the books, or ask it to record an entry" maxlength="160">
+        <button type="submit" class="btn primary">Ask</button>
+      </form>
+      <p class="ask-note">Answers come only from the sample books. Entries are shown as a preview and wait for your approval.</p>
+    </div>
+  </section>
+
+  <section id="booksPane" class="books" aria-labelledby="booksH">
+    <div class="books-head">
+      <div>
+        <h2 id="booksH">The books</h2>
+        <p class="period">Sample books · 1 Apr to 30 Nov 2026, plus anything you approve here</p>
+      </div>
+    </div>
+    <div class="btabs" role="tablist" aria-label="Books views">
+      <button type="button" role="tab" id="bt-tb" aria-controls="bp-tb" aria-selected="true">Trial balance</button>
+      <button type="button" role="tab" id="bt-ar" aria-controls="bp-ar" aria-selected="false" tabindex="-1">Receivables</button>
+      <button type="button" role="tab" id="bt-je" aria-controls="bp-je" aria-selected="false" tabindex="-1">Journal <span id="jeCount" class="count">0</span></button>
+    </div>
+    <div id="bp-tb" class="bpanel" role="tabpanel" aria-labelledby="bt-tb" tabindex="0"></div>
+    <div id="bp-ar" class="bpanel" role="tabpanel" aria-labelledby="bt-ar" tabindex="0" hidden></div>
+    <div id="bp-je" class="bpanel" role="tabpanel" aria-labelledby="bt-je" tabindex="0" hidden></div>
+  </section>
+</main>
+</body>
+</html>

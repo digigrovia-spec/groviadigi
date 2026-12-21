@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Review console prototype (sample data) | Groviadigi</title>
+<meta name="description" content="Try a sample outreach review console: enriched facts show their source, a person edits the AI draft, and nothing is sent. Sample data only.">
+<link rel="canonical" href="https://www.groviadigi.in/prototypes/review-console/">
+<meta property="og:title" content="Review console prototype (sample data) | Groviadigi">
+<meta property="og:description" content="Try a sample outreach review console: enriched facts show their source, a person edits the AI draft, and nothing is sent. Sample data only.">
+<meta property="og:url" content="https://www.groviadigi.in/prototypes/review-console/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.groviadigi.in/assets/og.png">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/prototypes/shared/demo.css">
+<link rel="stylesheet" href="app.css">
+<script src="/prototypes/shared/demo.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body class="rc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-banner" role="region" aria-label="Demo notice"><span class="demo-pill">Demo</span><span class="msg">Sample data. Your changes stay on this page until you reload or reset. Nothing is stored, sent or connected.</span><a href="/prototypes/">All prototypes</a><button type="button" data-demo="about" aria-expanded="false" aria-controls="demoAbout">What this demo can't do</button><button type="button" data-demo="reset">Reset demo</button></div>
+<section id="demoAbout" class="demo-about" hidden><h2>About this demo</h2><ul>
+<li>Every prospect, company, email address and phone number is made up. No data provider is connected, so "Enrich next prospect" adds a prepared sample record.</li>
+<li>The email drafts are prepared sample text marked "AI draft". No AI model is connected.</li>
+<li>Approving never sends anything. Sending is switched off in this demo.</li>
+<li>The daily cap, the activity log and your edits live in this page only and are lost when you reload or reset.</li>
+<li>There are no user accounts or permissions here. Every action is recorded as the sample reviewer "Asha".</li>
+</ul></section>
+
+<header class="rc-top">
+  <div class="rc-brand">
+    <span class="rc-mark" aria-hidden="true"></span>
+    <div><p class="rc-eyebrow">Sales outreach · sample workspace</p><h1>Review console</h1></div>
+  </div>
+  <nav class="rc-views" aria-label="Views">
+    <button type="button" data-view="queue" aria-pressed="true">Queue</button>
+    <button type="button" data-view="log" aria-pressed="false">Activity log <span class="rc-count" id="logCount">0</span></button>
+  </nav>
+  <div class="rc-cap" id="cap">
+    <div class="rc-cap-head"><span id="capLabel">Enrichment lookups today</span><b id="capNum">18 of 25</b></div>
+    <div class="rc-meter" id="capMeter" role="progressbar" aria-labelledby="capLabel" aria-valuemin="0" aria-valuemax="25" aria-valuenow="18" aria-valuetext="18 of 25 used"><i id="capBar"></i></div>
+    <div class="rc-cap-row"><p class="rc-cap-note" id="capNote">Each new prospect uses one lookup. The cap limits how many lookups run each day.</p><button type="button" class="rc-btn rc-btn-light" id="enrichBtn" aria-describedby="capNote">Enrich next prospect</button></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <h2 class="sr-only">Prospect review</h2>
+  <div class="rc-queue" id="queueView">
+    <section class="rc-triage" aria-labelledby="triageTitle">
+      <div class="rc-triage-head">
+        <h2 id="triageTitle">Prospects</h2>
+        <p class="rc-sub" id="resultCount">Showing all</p>
+      </div>
+      <div class="rc-toolbar">
+        <div class="rc-field rc-search"><label for="q">Search</label><input id="q" type="search" placeholder="Name or company" autocomplete="off"></div>
+        <div class="rc-field rc-sort"><label for="sort">Sort</label><select id="sort"><option value="newest">Newest first</option><option value="name">Name, A to Z</option><option value="flags">Facts to check first</option></select></div>
+      </div>
+      <div class="rc-chips" role="group" aria-label="Filter by status" id="chips"></div>
+      <div class="rc-batch" id="batchBar" hidden>
+        <span id="batchText">0 selected</span>
+        <button type="button" class="rc-btn rc-btn-primary rc-btn-sm" id="batchApprove">Approve selected</button>
+        <button type="button" class="rc-btn rc-btn-ghost rc-btn-sm" id="batchCancel">Cancel</button>
+      </div>
+      <p class="rc-hint" id="batchHint">Tick prospects with no facts to check to approve several at once.</p>
+      <ul class="rc-list" id="plist" aria-label="Prospects"></ul>
+      <div class="rc-empty" id="empty" hidden></div>
+    </section>
+    <section class="rc-pane" id="pane" aria-label="Review"></section>
+  </div>
+
+  <section class="rc-log" id="logView" hidden aria-labelledby="logTitle">
+    <div class="rc-log-head"><h2 id="logTitle">Activity log</h2><p class="rc-sub">Who did what, and when. Kept in this page only.</p><button type="button" class="rc-btn rc-btn-ghost rc-btn-sm rc-mob-only" id="sortTimeMob">Show oldest first</button></div>
+    <div class="rc-table-wrap">
+      <table class="rc-table">
+        <caption class="sr-only">Review actions today, sortable by time</caption>
+        <thead><tr>
+          <th scope="col" aria-sort="descending" id="thTime"><button type="button" id="sortTime">Time <span aria-hidden="true" id="sortArrow">↓</span></button></th>
+          <th scope="col">Reviewer</th><th scope="col">Action</th><th scope="col">Prospect</th><th scope="col">Detail</th>
+        </tr></thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

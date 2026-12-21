@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Growth dashboard prototype (sample data) | Groviadigi</title>
+<meta name="description" content="Try a sample growth dashboard: leads by channel, lead scores built from rules you can adjust, and deals that lose probability when quiet.">
+<link rel="canonical" href="https://www.groviadigi.in/prototypes/growth-dashboard/">
+<meta property="og:title" content="Growth dashboard prototype (sample data) | Groviadigi">
+<meta property="og:description" content="Try a sample growth dashboard: leads by channel, lead scores built from rules you can adjust, and deals that lose probability when quiet.">
+<meta property="og:url" content="https://www.groviadigi.in/prototypes/growth-dashboard/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.groviadigi.in/assets/og.png">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#1A1104">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/prototypes/shared/demo.css">
+<link rel="stylesheet" href="/prototypes/growth-dashboard/app.css">
+<script src="/prototypes/shared/demo.js" defer></script>
+<script src="/prototypes/growth-dashboard/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-banner" role="region" aria-label="Demo notice"><span class="demo-pill">Demo</span><span class="msg">Sample data. Your changes stay on this page until you reload or reset. Nothing is stored, sent or connected.</span><a href="/prototypes/">All prototypes</a><button type="button" data-demo="about" aria-expanded="false" aria-controls="demoAbout">What this demo can't do</button><button type="button" data-demo="reset">Reset demo</button></div>
+<section id="demoAbout" class="demo-about" hidden><h2>About this demo</h2><ul>
+<li>Every lead, deal and figure is made up. Nothing is read from an ad account, website or CRM.</li>
+<li>The five scoring rules and the decay rule are fixed samples. A real build uses rules agreed with your team.</li>
+<li>Changes to rules, deals and touches last only until you reload the page.</li>
+<li>"Log a touch" only updates this page. It does not send an email or record a call anywhere.</li>
+<li>A real build connects to your own lead sources and CRM, and is shaped to how you sell.</li>
+</ul></section>
+
+<main id="main" class="canvas">
+  <header class="head">
+    <div class="title">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></span>
+      <div><h1>Growth dashboard</h1><p class="sub">Marketing and sales overview · sample data up to 21 Dec 2026</p></div>
+    </div>
+    <div class="range" role="group" aria-label="Date range">
+      <span class="range-l" id="rangeL">Date range</span>
+      <button type="button" data-range="30" aria-pressed="false">Last 30 days</button>
+      <button type="button" data-range="90" aria-pressed="true">Last 90 days</button>
+      <button type="button" data-range="180" aria-pressed="false">Last 180 days</button>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Key figures" id="kpis"></section>
+
+  <div class="grid">
+    <div class="main-col">
+      <section class="card chart-card" aria-labelledby="chTitle">
+        <div class="card-h">
+          <div><h2 id="chTitle">Leads by channel</h2><p class="sub" id="chSub"></p></div>
+          <div class="seg" role="group" aria-label="Show leads by channel as">
+            <button type="button" data-view="chart" aria-pressed="true">Chart</button>
+            <button type="button" data-view="table" aria-pressed="false">Table</button>
+          </div>
+        </div>
+        <div id="chartWrap"></div>
+        <ul class="legend" id="legend" aria-label="Channel totals"></ul>
+      </section>
+
+      <section class="card leads-card" aria-labelledby="ldTitle">
+        <div class="card-h">
+          <div><h2 id="ldTitle">Leads</h2><p class="sub">Open a lead to see how its score was built.</p></div>
+        </div>
+        <div class="toolbar">
+          <label class="search"><span class="sr-only">Search leads</span><input id="lSearch" type="search" placeholder="Search name or company" autocomplete="off"></label>
+          <label class="sel"><span>Stage</span><select id="lStage"><option value="all">All stages</option></select></label>
+          <label class="sel msort"><span>Sort by</span><select id="lSort"><option value="score:-1">Score, high to low</option><option value="score:1">Score, low to high</option><option value="added:-1">Newest first</option><option value="added:1">Oldest first</option><option value="name:1">Name A to Z</option><option value="stage:1">Stage</option><option value="channel:1">Channel</option></select></label>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by channel" id="chChips"></div>
+        <p class="result" id="lResult" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="leads" id="leadsTable">
+            <caption class="sr-only">Leads in the selected date range. Column headers with buttons can be sorted.</caption>
+            <thead><tr>
+              <th scope="col" class="c-rank">Rank</th>
+              <th scope="col" aria-sort="none" data-sort="name"><button type="button">Lead</button></th>
+              <th scope="col" aria-sort="none" data-sort="channel"><button type="button">Channel</button></th>
+              <th scope="col" aria-sort="none" data-sort="stage"><button type="button">Stage</button></th>
+              <th scope="col" aria-sort="none" data-sort="added" class="r"><button type="button">Added</button></th>
+              <th scope="col" aria-sort="descending" data-sort="score" class="r"><button type="button">Score</button></th>
+            </tr></thead>
+            <tbody id="lBody"></tbody>
+          </table>
+        </div>
+        <div class="more"><button type="button" class="btn ghost" id="lMore">Show 12 more</button></div>
+      </section>
+    </div>
+
+    <aside class="card rules" aria-labelledby="ruTitle" id="rulesPanel">
+      <div class="card-h">
+        <div><h2 id="ruTitle">Scoring rules</h2><p class="sub">Five published rules. Switch one off or change its weight and every score updates.</p></div>
+      </div>
+      <div id="rulesList"></div>
+      <p class="formula">Score = points earned ÷ points possible, with each rule's weight applied, shown out of 100.</p>
+      <div class="rules-foot"><span id="rulesState" class="muted small">Default rules</span><button type="button" class="btn ghost" id="rulesReset" disabled>Reset rules</button></div>
+    </aside>
+  </div>
+
+  <section class="card deals-card" aria-labelledby="dlTitle">
+    <div class="card-h">
+      <div><h2 id="dlTitle">Open deals</h2><p class="sub" id="dlRule"></p></div>
+      <div class="deal-tools"><span class="pipe" id="pipe"></span><button type="button" class="btn ghost" id="quietWeek">Let a quiet week pass</button></div>
+    </div>
+    <ul class="deals" id="deals"></ul>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-labelledby="dwTitle" hidden tabindex="-1">
+  <div class="dw-inner" id="dwBody"></div>
+</aside>
+</body>
+</html>

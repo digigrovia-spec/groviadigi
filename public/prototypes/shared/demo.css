@@ -1,0 +1,49 @@
+/* Shared base for the interactive prototypes (/prototypes/). Each app sets its own palette
+   by overriding the custom properties on :root in its own app.css. Sample data only. */
+@import url(/vendor/fonts/manrope.css);
+:root{--accent:#3478FF;--accent-2:#8A49EA;--accent-ink:#fff;--ink:#15132E;--ink-2:#3C3A55;--muted:#5F5D78;--line:#E3E2EC;--bg:#F6F5FA;--panel:#fff;
+  --ok:#137A4B;--ok-bg:#E3F5EC;--warn:#8A5207;--warn-bg:#FFF1DE;--bad:#B4233F;--bad-bg:#F9E6EA;--info-bg:#EEF3FF;--radius:14px;--focus:#FFAF57;
+  --shadow:0 1px 2px rgba(21,19,46,.06),0 8px 24px -12px rgba(21,19,46,.18)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* demo banner */
+.demo-banner{position:sticky;top:0;z-index:100;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px max(16px,env(safe-area-inset-left)) 8px max(16px,env(safe-area-inset-left));background:#0D0B26;color:#fff;font-size:13.5px}
+.demo-banner a{color:#fff;font-weight:700;text-decoration:none;opacity:.9}
+.demo-banner a:hover{opacity:1;text-decoration:underline}
+.demo-pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;background:#FFAF57;color:#0D0B26;padding:3px 9px;border-radius:999px}
+.demo-banner .msg{flex:1 1 260px;color:#D7D5EE}
+.demo-banner button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;min-height:34px}
+.demo-banner button:hover{background:rgba(255,255,255,.18)}
+.demo-about{background:#16143A;color:#E6E4F7;font-size:14px;padding:14px max(16px,env(safe-area-inset-left))}
+.demo-about h2{font-size:15px;margin:0 0 6px;color:#fff}
+.demo-about ul{margin:0;padding-left:20px}
+.demo-about li{margin:3px 0}
+
+/* toasts (status feedback, with optional Undo) */
+.toasts{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:150;display:flex;flex-direction:column;gap:8px;width:min(520px,calc(100vw - 32px));pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:#15132E;color:#fff;padding:12px 14px 12px 16px;border-radius:12px;box-shadow:0 16px 40px -12px rgba(0,0,0,.45);font-weight:600;font-size:14px;animation:toastIn .22s ease-out}
+.toast.err{background:#7A1630}
+.toast.ok::before{content:"✓";font-weight:800;color:#7EE2AE}
+.toast.err::before{content:"!";font-weight:800;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#7A1630;font-size:13px}
+.toast span{flex:1}
+.toast button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-size:13px}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+@media (pointer:coarse){.demo-banner button,.toast button{min-height:44px;min-width:44px}}
+body{overflow-x:clip} /* full-bleed bands use 100vw, which includes a classic scrollbar's width on Windows */
+html{scroll-padding-top:calc(var(--demo-banner-h,0px) + 12px)}
+@media (max-width:640px),(max-height:520px){.demo-banner{position:relative}} /* on small screens the banner scrolls away instead of covering a third of the view */
+.toast .toast-x{border:0;padding:0 4px;font-size:20px;line-height:1;opacity:.75;min-width:32px;min-height:32px}
+.toast .toast-x:hover{opacity:1}
+@media (pointer:coarse){.toast .toast-x{min-width:44px;min-height:44px}}
+@media (max-height:560px){.toasts{gap:6px;bottom:max(8px,env(safe-area-inset-bottom))}.toast{padding:4px 6px 4px 12px;font-size:13px;gap:6px}}

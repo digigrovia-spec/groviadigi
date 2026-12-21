@@ -4,18 +4,18 @@ Full text of every page and post: https://www.groviadigi.in/llms-full.txt
 
 > Groviadigi is a business automation and custom software studio based in Ajmer, Rajasthan, India. It builds custom CRMs, internal tools and dashboards, workflow automations and business websites for small and growing companies in India and abroad. Tagline: "Your Vision. Our Development."
 
-## Services (fixed written quote after the consultancy, before the build)
-- Custom CRM: leads, reminders, quotes and payments built around the client's sales steps.
-- Custom automation of any manual work: data entry, reports, follow-ups, emails, social posts, lead research. Written in code, no Zapier or Make fees.
-- Consultancy: the paid first step of every project, after a free 15-minute call. A study of how the team works and a written plan with costs. The fee depends on the project and is quoted after the free call. If the free call shows no software is needed, the process stops there at no cost. If the client goes ahead, the consultancy fee is included in the project fee. Software goes live only after the client approves it.
+## Services
+- Custom CRM: leads and follow-up reminders built around the client's sales steps.
+- Custom automation of any manual work: data entry, reports, follow-ups, emails, social posts, lead research. Written in code, with no Zapier or Make in the middle.
+- Consultancy: the first step of every project, after a 15-minute call. A study of how the team works and a written plan. If the first call shows no software is needed, the process stops there. Software goes live only after the client approves it.
 - Custom software and apps: dashboards, portals, in-house software, web and mobile apps.
 - Websites: designed, written and built from scratch, ready for Google and AI answers.
-- Maintenance: 3 months free with every project, then care plans from ₹5,000 a month.
+- Maintenance: fixes, updates and improvements after launch, as agreed with the client.
 
 ## Why Groviadigi
 - Honest first call: if a process change fixes the problem, Groviadigi says so instead of selling software.
-- Pure-code automation, not Zapier, Make or n8n: apps are connected directly through their official APIs, so there is no monthly platform fee, no task caps, and client data does not pass through a third-party platform.
-- Fixed scope and a fixed written quote before the build.
+- Pure-code automation, not Zapier, Make or n8n: apps are connected directly through their official APIs, so there are no task caps, and client data does not pass through a third-party platform.
+- A written scope and plan before the build.
 - People stay in charge: automation does the repetitive work; a person approves important decisions.
 - The client owns the code (in their own GitHub or Google account) and the data.
 - One studio for CRM, automation and website, plus care after launch.
@@ -24,30 +24,29 @@ Full text of every page and post: https://www.groviadigi.in/llms-full.txt
 - Groviadigi is a business automation and custom software studio in Ajmer, Rajasthan. About page: https://www.groviadigi.in/about/
 
 ## How Groviadigi works
-1. Free 15-minute discovery call, then a paid consultancy to map the current process (fee included in the project fee; if the free call shows no software is needed, nothing is charged).
-2. Written scope, timeline and fixed quote before work starts.
+1. A 15-minute discovery call, then a consultancy to map the current process (if the first call shows no software is needed, the process stops there).
+2. The plan and timeline are explained before the build starts.
 3. Development and testing with real data; nothing goes live without client review.
-4. Deployment, handover with training and documentation, 3 months of free maintenance, then an optional monthly care plan.
+4. Deployment, handover with training and documentation, then fixes and updates as agreed.
 
 ## Positioning
 Groviadigi first asks whether automation is needed at all. The recommendation can be to improve the process, automate key steps, or automate end to end.
 
 ## Proof
-- Smart Sun Power (rooftop solar installer): custom solar CRM covering leads, site surveys, quotations, installations and payments. Lead conversion rose 28% within three months of go-live.
+- Smart Sun Power (rooftop solar installer): custom solar CRM covering leads, site surveys, quotations, installations and payments. The sales cycle went from 45 to 28 days after go-live, as recorded in the client-reviewed case study.
 
 ## Case studies (signed off by each client)
-- Solar CRM for Smart Sun Power: +28% lead conversion in 3 months, sales cycle 45 to 28 days. https://www.groviadigi.in/work/solar-crm-smart-sun-power/
+- Solar CRM for Smart Sun Power: leads, surveys, quotes, installs and payments in one system; sales cycle 45 to 28 days before and after go-live. https://www.groviadigi.in/work/solar-crm-smart-sun-power/
 
 <!--CONTENT-->
 ## Blog
-- Cold email at 10,000 a month without landing in spam: domains, warm-up and DMARC: https://www.groviadigi.in/blog/cold-email-deliverability-domains-warm-up-dmarc/
-- Rebuilding a 54-service website without WordPress: what we kept and what we dropped: https://www.groviadigi.in/blog/rebuild-website-without-wordpress/
+- Cold email without landing in spam: domains, warm-up and DMARC: https://www.groviadigi.in/blog/cold-email-deliverability-domains-warm-up-dmarc/
+- Rebuilding a website without WordPress: what to keep and what to drop: https://www.groviadigi.in/blog/rebuild-website-without-wordpress/
 - How to track sales follow-ups without a CRM (and when you finally need one): https://www.groviadigi.in/blog/track-sales-follow-ups-without-crm/
-- Zapier vs custom code automation: which is cheaper over 12 months?: https://www.groviadigi.in/blog/zapier-vs-custom-code-automation-cost/
-- From WhatsApp chats to a custom solar CRM: what changed in 3 months: https://www.groviadigi.in/blog/whatsapp-to-custom-solar-crm/
+- From WhatsApp chats to a custom solar CRM: what changed: https://www.groviadigi.in/blog/whatsapp-to-custom-solar-crm/
 - How to merge duplicate leads from multiple spreadsheets into one master list: https://www.groviadigi.in/blog/merge-duplicate-leads-master-list/
-- How we automated SEO for a finance firm without losing the human review: https://www.groviadigi.in/blog/seo-automation-with-human-review/
-- A social media dashboard that designs, learns and keeps the brand consistent: https://www.groviadigi.in/blog/social-media-dashboard-brand-consistency/
+- How to automate SEO without losing the human review: https://www.groviadigi.in/blog/seo-automation-with-human-review/
+- How to automate social media creatives and keep the brand consistent: https://www.groviadigi.in/blog/social-media-dashboard-brand-consistency/
 
 ## News (AI and automation, updated daily)
 - Newsroom: https://www.groviadigi.in/news/
@@ -64,7 +63,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 <!--/CONTENT-->
 
 ## Get started
-- Lead form and free 15-minute call: https://www.groviadigi.in/get-started/
+- Lead form and 15-minute call: https://www.groviadigi.in/get-started/
 
 ## Contact
 - Website: https://www.groviadigi.in/

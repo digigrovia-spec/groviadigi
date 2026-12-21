@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Content pipeline prototype (sample data) | Groviadigi</title>
+<meta name="description" content="Try a sample content pipeline: keyword, brief, draft, fact and originality checks, editor approval and a simulated rank watch. Sample data only.">
+<link rel="canonical" href="https://www.groviadigi.in/prototypes/content-pipeline/">
+<meta property="og:title" content="Content pipeline prototype (sample data) | Groviadigi">
+<meta property="og:description" content="Try a sample content pipeline: keyword, brief, draft, fact and originality checks, editor approval and a simulated rank watch. Sample data only.">
+<meta property="og:url" content="https://www.groviadigi.in/prototypes/content-pipeline/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.groviadigi.in/assets/og.png">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/prototypes/shared/demo.css">
+<link rel="stylesheet" href="app.css">
+<script src="/prototypes/shared/demo.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body class="cp">
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-banner" role="region" aria-label="Demo notice"><span class="demo-pill">Demo</span><span class="msg">Sample data. Your changes stay on this page until you reload or reset. Nothing is stored, sent or connected.</span><a href="/prototypes/">All prototypes</a><button type="button" data-demo="about" aria-expanded="false" aria-controls="demoAbout">What this demo can't do</button><button type="button" data-demo="reset">Reset demo</button></div>
+<section id="demoAbout" class="demo-about" hidden><h2>About this demo</h2><ul>
+<li>Briefs and drafts use prepared sample text for a few sample keywords. Other keywords get a general template. No AI model or search engine is connected.</li>
+<li>The fact and originality checks flag passages that were marked in advance. They do not search the web or compare against real pages.</li>
+<li>"Publish" only changes the status to "Published (demo)". Nothing is published anywhere.</li>
+<li>The rank chart, the drop alert and the suggested fix are simulated. They do not predict real search results.</li>
+<li>Everything lives in this page only and is lost when you reload or reset.</li>
+</ul></section>
+
+<header class="cp-top">
+  <div class="cp-brand">
+    <span class="cp-mark" aria-hidden="true"></span>
+    <div><p class="cp-eyebrow">Editorial workspace · sample</p><h1>Content pipeline</h1></div>
+  </div>
+  <nav class="cp-views" aria-label="Views">
+    <button type="button" data-view="article" aria-pressed="true">Your article</button>
+    <button type="button" data-view="list" aria-pressed="false">All articles <span class="cp-count" id="listCount">9</span></button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="articleView" aria-labelledby="pipeTitle">
+    <h2 class="sr-only" id="pipeTitle">Article pipeline</h2>
+    <nav class="cp-steps-wrap" aria-label="Pipeline stages">
+      <ol class="cp-steps" id="steps"></ol>
+    </nav>
+    <div class="cp-work">
+      <aside class="cp-card" id="stageCard" aria-live="polite" aria-labelledby="stageTitle"></aside>
+      <article class="cp-doc" id="doc" aria-label="Article document"></article>
+      <aside class="cp-issues" id="issues" aria-label="Check results"></aside>
+    </div>
+  </section>
+
+  <section id="listView" hidden aria-labelledby="listTitle">
+    <div class="cp-list-head">
+      <div><h2 id="listTitle">All articles</h2><p class="cp-sub" id="listSummary">Sample articles at different stages.</p></div>
+      <div class="cp-list-tools">
+        <div class="cp-field cp-search"><label for="lq">Search titles</label><input id="lq" type="search" placeholder="For example, inventory" autocomplete="off"></div>
+        <div class="cp-field cp-sortsel"><label for="lsort">Sort</label><select id="lsort"><option value="updated:-1">Newest update first</option><option value="updated:1">Oldest update first</option><option value="title:1">Title, A to Z</option><option value="issues:-1">Most open issues</option></select></div>
+      </div>
+    </div>
+    <div class="cp-chips" role="group" aria-label="Filter by stage" id="stageChips"></div>
+    <div class="cp-list-grid">
+      <div class="cp-table-wrap">
+        <table class="cp-table">
+          <caption class="sr-only">Articles. Sortable by title, open issues and last update.</caption>
+          <thead><tr>
+            <th scope="col" data-sort="title" aria-sort="none"><button type="button">Title <span class="arr" aria-hidden="true"></span></button></th>
+            <th scope="col">Stage</th>
+            <th scope="col" class="num" data-sort="issues" aria-sort="none"><button type="button">Open issues <span class="arr" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-sort="updated" aria-sort="descending"><button type="button">Updated <span class="arr" aria-hidden="true">↓</span></button></th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr></thead>
+          <tbody id="listBody"></tbody>
+        </table>
+        <div class="cp-empty" id="listEmpty" hidden></div>
+      </div>
+      <aside class="cp-detail" id="detail" aria-label="Article details" hidden></aside>
+    </div>
+  </section>
+</main>
+</body>
+</html>

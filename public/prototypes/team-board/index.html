@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Team board prototype (sample data) | Groviadigi</title>
+<meta name="description" content="Try a sample team board: swimlanes by person, capacity, tasks moved by drag or menu, quick search and a missing-timesheet flag. Sample data only.">
+<link rel="canonical" href="https://www.groviadigi.in/prototypes/team-board/">
+<meta property="og:title" content="Team board prototype (sample data) | Groviadigi">
+<meta property="og:description" content="Try a sample team board: swimlanes by person, capacity, tasks moved by drag or menu, quick search and a missing-timesheet flag. Sample data only.">
+<meta property="og:url" content="https://www.groviadigi.in/prototypes/team-board/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.groviadigi.in/assets/og.png">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/prototypes/shared/demo.css">
+<link rel="stylesheet" href="app.css">
+<script src="/prototypes/shared/demo.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-banner" role="region" aria-label="Demo notice"><span class="demo-pill">Demo</span><span class="msg">Sample data. Your changes stay on this page until you reload or reset. Nothing is stored, sent or connected.</span><a href="/prototypes/">All prototypes</a><button type="button" data-demo="about" aria-expanded="false" aria-controls="demoAbout">What this demo can't do</button><button type="button" data-demo="reset">Reset demo</button></div>
+<section id="demoAbout" class="demo-about" hidden><h2>About this demo</h2><ul>
+<li>The team, tasks and hours are invented. Roles are illustrative.</li>
+<li>Changes live in this browser tab only. Reloading or "Reset demo" puts everything back.</li>
+<li>Reminders are never sent. "Send reminder" only shows what would be queued.</li>
+<li>There is no sign-in, no timesheet import and no link to any calendar, chat or project tool.</li>
+<li>Capacity is a simple sum of task estimates against weekly hours. It does not account for leave or meetings.</li>
+</ul></section>
+
+<header class="tb-head">
+  <div class="tb-head-in">
+    <div class="tb-title">
+      <span class="tb-mark" aria-hidden="true"></span>
+      <div>
+        <p class="tb-eyebrow">Team board · week 51 (sample week)</p>
+        <h1>Who is doing what this week</h1>
+      </div>
+    </div>
+    <p class="tb-today">Sample day: <b>Wednesday</b> · <span id="sumLine">loading</span></p>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="toolbar" role="toolbar" aria-label="Board tools">
+    <button type="button" class="search-btn" id="openSearch" aria-haspopup="dialog" aria-keyshortcuts="Control+K /">
+      <span class="ico-search" aria-hidden="true"></span><span>Search tasks, people, projects</span><kbd>Ctrl K</kbd>
+    </button>
+    <button type="button" class="ts-flag" id="tsFlag" aria-expanded="false" aria-controls="tsPanel"><span class="dot" aria-hidden="true"></span><span id="tsFlagText">Missing timesheets</span></button>
+    <button type="button" class="btn ghost" id="undoBtn" disabled>Undo last change</button>
+  </div>
+
+  <section id="tsPanel" class="ts-panel" hidden aria-labelledby="tsHead">
+    <div class="ts-panel-head">
+      <h2 id="tsHead">No timesheet logged for yesterday (Tuesday)</h2>
+      <button type="button" class="btn" id="tsAll">Send reminder to all</button>
+    </div>
+    <ul id="tsList" class="ts-list"></ul>
+    <p class="ts-note">Reminders in this demo are only queued on screen. Nothing is sent.</p>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filter by project">
+    <span class="filters-label" id="filtLbl">Project</span>
+    <div id="chips" class="chips"></div>
+  </div>
+  <p id="filterStatus" class="filter-status" aria-live="polite"></p>
+
+  <div class="switcher" role="group" aria-label="Show lane for" id="switcher"></div>
+
+  <div class="board-wrap" id="boardWrap" tabindex="0" role="region" aria-label="Board by person. Scrolls sideways on narrow screens.">
+    <div class="board" id="board">
+      <div class="colhead" aria-hidden="true"><span>Person and capacity</span><span>This week</span><span>In progress</span><span>Done</span></div>
+      <div id="lanes"></div>
+    </div>
+  </div>
+  <p class="board-hint"><span class="hint-desk">Drag a card to another cell, or use its <b>Move</b> button.</span><span class="hint-mob">Use a card's <b>Move</b> button to change its status or person.</span> Capacity counts planned and in-progress hours across all projects.</p>
+</main>
+
+<div id="moveMenu" class="move-menu" hidden>
+  <p class="mm-title" id="mmTitle">Move task</p>
+  <div class="mm-group" role="group" aria-label="Status"><p class="mm-label">Status</p><div id="mmStatus"></div></div>
+  <div class="mm-group" role="group" aria-label="Assign to"><p class="mm-label">Assign to</p><div id="mmPeople"></div></div>
+</div>
+
+<aside id="detail" class="drawer" hidden aria-labelledby="dTitle" role="dialog" aria-modal="false">
+  <div class="drawer-head">
+    <div><p class="d-proj" id="dProj"></p><h2 id="dTitle">Task</h2></div>
+    <button type="button" class="btn ghost close" id="dClose">Close<span class="sr-only"> task details</span></button>
+  </div>
+  <dl class="d-facts">
+    <div><dt>Estimate</dt><dd id="dEst"></dd></div>
+    <div><dt>Project</dt><dd id="dProj2"></dd></div>
+  </dl>
+  <div class="d-fields">
+    <label>Status<select id="dStatus"></select></label>
+    <label>Assignee<select id="dOwner"></select></label>
+    <label>Due<select id="dDue"></select></label>
+  </div>
+  <p class="d-note">Changes apply straight away and can be undone. In this demo nobody is notified.</p>
+  <h3>History</h3>
+  <ol id="dHist" class="d-hist"></ol>
+</aside>
+
+<dialog id="search" class="search" aria-labelledby="sLbl">
+  <div class="s-box">
+    <label id="sLbl" for="sInput" class="sr-only">Search tasks, people and projects</label>
+    <span class="ico-search" aria-hidden="true"></span>
+    <input id="sInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="sList" autocomplete="off" spellcheck="false" placeholder="Search tasks, people, projects">
+    <button type="button" class="btn ghost" id="sClose">Esc<span class="sr-only"> close search</span></button>
+  </div>
+  <ul id="sList" role="listbox" aria-label="Results" class="s-list"></ul>
+  <p class="s-foot"><kbd>↑</kbd><kbd>↓</kbd> to choose · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+</dialog>
+</body>
+</html>

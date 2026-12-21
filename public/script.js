@@ -101,8 +101,10 @@
       const to = +b.dataset.count, pre = b.dataset.prefix || '', suf = b.dataset.suffix || '';
       if (reduce) return;
       const t0 = performance.now();
-      const step = t => { const p = clamp((t - t0) / 1400); b.textContent = pre + Math.round(ease(p) * to) + suf; if (p < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
+      // The final offer stays on screen the whole time (no counting through 9 mins, 2 months…); only a short lift plays.
+      b.textContent = pre + to + suf;
+      if (b.animate) b.animate([{ transform: "translateY(14px)", opacity: .55 }, { transform: "none", opacity: 1 }], { duration: 900, easing: "cubic-bezier(.2,.7,.2,1)" });
+      void t0;
     });
   }
 
@@ -308,17 +310,34 @@
   const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   let wv = 0, wLastY = null, wIdle = 0;
   // card videos play only while the section is near the screen (never in lite mode, where posters show)
-  let workVideosOn = false;
+  let workVideosOn = false, workPaused = reduce || lite;   // reduced motion and lite start paused; the button can still play them
   const workVideos = $$('.card-video');
+  // Pause/play button (WCAG 2.2.2): stops every card video; reduced motion also stops them, live.
+  const pauseBtn = $('#workPause');
+  // starts are staggered so six decoders do not spin up in the same frame (measured: first pass through the section dropped to ~31-39fps)
+  function setWorkVideos(on) { workVideos.forEach((v, i) => { if (on) setTimeout(() => { if (!workPaused && workInView) { const p = v.play(); if (p) p.catch(() => {}); } }, i * 90); else v.pause(); }); }
+  function syncPauseBtn() { if (!pauseBtn) return; const off = workPaused; pauseBtn.setAttribute('aria-pressed', String(off)); pauseBtn.textContent = off ? 'Play videos' : 'Pause videos'; }
+  if (pauseBtn) pauseBtn.addEventListener('click', () => { workPaused = !workPaused; syncPauseBtn(); setWorkVideos(!workPaused && workInView); workVideosOn = !workPaused && workInView; wIdle = 0; });
+  const rmq = matchMedia('(prefers-reduced-motion: reduce)');
+  if (rmq.addEventListener) rmq.addEventListener('change', e => { if (e.matches) { workPaused = true; setWorkVideos(false); workVideosOn = false; } syncPauseBtn(); });
+  let workInView = false; syncPauseBtn();
   if (workVideos.length && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => {
-      const on = e.isIntersecting && !lite && !reduce;
+      workInView = e.isIntersecting;
+      const on = e.isIntersecting && !workPaused;
       if (on === workVideosOn) return;
       workVideosOn = on; wIdle = 0;
-      workVideos.forEach(v => { if (on) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); });
+      setWorkVideos(on);
     }, { rootMargin: '200px 0px' }).observe($('#work'));
   }
   const strand = window.GroviaStrand ? new window.GroviaStrand($('.work-sticky'), cards) : null;
+  // Warm the strand early, in idle time while the page is still, so its card captures do not land mid-scroll.
+  if (strand && !reduce && !lite && window.GroviaIdleGap) addEventListener('load', () => setTimeout(() => window.GroviaIdleGap(8000).then(() => { if (!lite && !strand.ready) strand.init().then(() => { wIdle = 0; wLastY = null; warmWorkVideos(); }); }), 2500), { once: true });
+  // after the strand is built, buffer the six short clips (about 2.2 MB in all) in idle time, unless Data Saver is on
+  function warmWorkVideos() {
+    const c = navigator.connection; if (workPaused || (c && (c.saveData || /2g/.test(c.effectiveType || '')))) return;
+    workVideos.forEach((v, i) => setTimeout(() => window.GroviaIdleGap(4000).then(() => { if (v.preload !== 'auto' && v.paused && !workInView) { v.preload = 'auto'; v.load(); } }), i * 400));
+  }
   function carousel(y) {
     // load the 3D strand a little before the section arrives
     if (strand && !reduce && !lite && !strand.ready && y > L.work.t - vh * 6) strand.init().then(() => { wIdle = 0; wLastY = null; });
@@ -381,7 +400,7 @@
   }
   function fillTip(c) {
     const d = c.dataset, st = tip.querySelectorAll('.work-tip-stats span');
-    tip.querySelector('small').textContent = d.kicker + ' · ' + d.client;
+    tip.querySelector('small').textContent = d.kicker + ' · ' + d.client + ' · Illustrative footage';
     tip.querySelector('b').textContent = d.title;
     tip.querySelector('p').textContent = d.dek;
     st[0].querySelector('em').textContent = d.s1; st[0].querySelector('i').textContent = d.l1;
@@ -554,4 +573,37 @@
     else new MutationObserver((_, mo) => { if (html.classList.contains('fonts')) { mo.disconnect(); afterFonts(); } }).observe(html, { attributes: true, attributeFilter: ['class'] });
   }
   requestAnimationFrame(loop);
+})();
+
+
+/* Prototype clips: play only while on screen; never autoplay with reduced motion, lite mode or Data Saver.
+   Every clip has its own play/pause button, and one button pauses or resumes them all. */
+(() => {
+  const vids = [...document.querySelectorAll('.demo-video')];
+  if (!vids.length) return;
+  const rmq = matchMedia('(prefers-reduced-motion: reduce)');
+  const conn = navigator.connection || {};
+  const lite = document.documentElement.classList.contains('lite');
+  let allPaused = rmq.matches || lite || !!conn.saveData;
+  const allBtn = document.getElementById('demoAll');
+  const userPaused = new WeakSet(), userPlayed = new WeakSet(), onScreen = new WeakSet();
+  const btnOf = v => v.parentElement.querySelector('.demo-btn');
+  const title = v => btnOf(v).getAttribute('aria-label').replace(/^(Play|Pause): /, '');
+  function sync(v) { const b = btnOf(v), on = !v.paused; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', (on ? 'Pause: ' : 'Play: ') + title(v)); }
+  const ratio = new WeakMap();
+  // phones: only the clip most in view plays, so one video decodes at a time
+  function topClip() { let best = null, r = 0; vids.forEach(v => { const x = ratio.get(v) || 0; if (onScreen.has(v) && x > r) { r = x; best = v; } }); return best; }
+  function want(v) { const ok = onScreen.has(v) && !userPaused.has(v) && (!allPaused || userPlayed.has(v)); return ok && (innerWidth > 560 || userPlayed.has(v) || v === topClip()); }
+  function apply(v, now) { if (want(v)) { if (v.paused) { if (!now && Date.now() - lastScroll < 250) return; if (v.preload !== 'auto') v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); } } else if (!v.paused) v.pause(); }
+  function syncAll() { allBtn.setAttribute('aria-pressed', allPaused ? 'true' : 'false'); allBtn.textContent = allPaused ? 'Play all clips' : 'Pause all clips'; }
+  vids.forEach(v => { v.addEventListener('play', () => sync(v)); v.addEventListener('pause', () => sync(v));
+    btnOf(v).addEventListener('click', () => { if (v.paused) { userPaused.delete(v); userPlayed.add(v); onScreen.add(v); apply(v, true); } else { userPlayed.delete(v); userPaused.add(v); v.pause(); } }); });
+  allBtn.addEventListener('click', () => { allPaused = !allPaused; vids.forEach(v => { userPaused.delete(v); userPlayed.delete(v); apply(v, true); }); syncAll(); });
+  // start clips only once scrolling pauses (decoding a video mid-scroll costs frames); pausing is immediate
+  let lastScroll = 0, settleT;
+  addEventListener('scroll', () => { lastScroll = Date.now(); clearTimeout(settleT); settleT = setTimeout(() => vids.forEach(v => apply(v)), 260); }, { passive: true });
+  rmq.addEventListener && rmq.addEventListener('change', e => { if (e.matches) { allPaused = true; vids.forEach(v => { userPlayed.delete(v); apply(v); }); syncAll(); } });
+  const io = new IntersectionObserver(es => { es.forEach(e => { ratio.set(e.target, e.intersectionRatio); if (e.isIntersecting && e.intersectionRatio >= .35) onScreen.add(e.target); else onScreen.delete(e.target); }); vids.forEach(v => apply(v)); }, { threshold: [0, .35, .6, .85, 1] });
+  vids.forEach(v => io.observe(v));
+  syncAll();
 })();

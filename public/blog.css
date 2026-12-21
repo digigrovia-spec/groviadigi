@@ -174,3 +174,18 @@
 
 .cs-part{margin-top:14px;font-size:14.5px;color:var(--ink-500);background:#fff;border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:12px;padding:10px 14px;display:inline-block}
 .cs-part a{color:var(--blue-600);font-weight:700}
+
+/* phones: the before/after table stacks into one card per row; roles in the markup keep the table semantics */
+@media (max-width:560px){
+  .cs-table{overflow:visible}
+  .cs-table table{min-width:0}
+  .cs-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .cs-table tr{display:block;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .cs-table tbody tr:last-child{border-bottom:0}
+  .cs-table th,.cs-table td{display:block;padding:0;border:0}
+  .cs-table tbody th{font-size:16.5px;margin-bottom:8px;white-space:normal}
+  .cs-table td{font-size:15.5px;line-height:1.5}
+  .cs-table td+td{margin-top:8px}
+  .cs-table td::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-400);margin-bottom:2px}
+}
+@media (max-width:480px){.cs-steps{grid-template-columns:1fr}}
