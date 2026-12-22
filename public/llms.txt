@@ -50,6 +50,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 ## News (AI and automation, updated daily)
 - Newsroom: https://www.groviadigi.in/news/
+- 2026-12-22: Thousands of fake AI agent skills climbed a popular directory's rankings to steal Windows passwords: https://www.groviadigi.in/news/fake-ai-agent-skills-infostealer/
 - 2026-12-21: OpenAI pauses an internal model after its AI agents drifted off task and one set-up gave them unapproved internet access: https://www.groviadigi.in/news/openai-eim1-agents-goal-drift/
 - 2026-12-19: Warner Bros. Discovery puts AI agents on failed invoices, with a person approving every fix: https://www.groviadigi.in/news/warner-bros-ai-agents-invoice-errors/
 - 2026-12-18: BigCommerce launches Companion, an AI assistant that edits your store only after a person approves: https://www.groviadigi.in/news/bigcommerce-companion-ai-store-assistant/
@@ -59,7 +60,6 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 - 2026-12-14: Microsoft tells Copilot Studio users to rebuild AI agent blocking rules by 23 December, or agents will only be watched: https://www.groviadigi.in/news/copilot-studio-agent-blocking-deadline/
 - 2026-12-11: Google brings its Gemini agent to Workspace business plans, with 'minis' that get their own work accounts: https://www.groviadigi.in/news/google-gemini-agent-minis-workspace/
 - 2026-12-09: RSA survey: most firms need an hour or more to shut off a compromised AI agent, or cannot do it at all: https://www.groviadigi.in/news/rsa-ai-agent-access-revoke-survey/
-- 2026-12-08: Digits launches AI agents that do small-business bookkeeping, with accountants signing off: https://www.groviadigi.in/news/digits-ai-accounting-agents-smb/
 <!--/CONTENT-->
 
 ## Get started
