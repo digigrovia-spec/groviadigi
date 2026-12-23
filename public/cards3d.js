@@ -174,9 +174,14 @@
       if (!this.vids) this.vids = this.cards.map((c, i) => {
         const v = c.querySelector(".card-video");
         if (!v) return null;
-        const t = new T.VideoTexture(v);
+        // A plain texture, not THREE.VideoTexture: that one copies every frame of every clip, which is the most
+        // expensive thing on the page. Here clips only flag a new frame and pickFrame() decides what is copied.
+        const t = new T.Texture(v);
+        t.format = T.RGBAFormat;
+        if (v.requestVideoFrameCallback) { const seen = () => { t.fresh = true; if (!this.failed) v.requestVideoFrameCallback(seen); }; v.requestVideoFrameCallback(seen); }
+        else v.addEventListener('timeupdate', () => { t.fresh = true; });
         t.minFilter = T.LinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = false;
-        // three only uploads frames while a video plays: upload the first one by hand, so a paused clip shows too
+        // the first frame is always copied, so a paused clip shows too
         const first = () => { if (this.failed) return; t.needsUpdate = true; const m = this.meshes && this.meshes[i]; if (m) { m.material.uniforms.uVidOn.value = 1; m.material.uniforms.uVidUV.value = this.coverUV(t, m.geometry.parameters.width, m.geometry.parameters.height); } };
         if (v.readyState >= 2) first();
         v.addEventListener('loadeddata', first);
@@ -236,6 +241,15 @@
       this.layout();
     }
 
+    // slow device: draw at a lower resolution and copy fewer clip frames. Returns false when there is nothing left to lower.
+    ease() {
+      if (!this.ready || (this.level || 0) >= 2) return false;
+      this.level = (this.level || 0) + 1;
+      this.renderer.setPixelRatio(Math.min(this.level === 1 ? 1.5 : 1, window.devicePixelRatio || 1));
+      this.renderer.setSize(this.W, this.H, false);
+      return true;
+    }
+
     // lite mode: drop the WebGL strand and go back to the plain HTML cards
     destroy() {
       this.failed = true; this.ready = false;
@@ -247,15 +261,32 @@
       if (this.canvas) this.canvas.remove();
     }
 
+    // At most one clip frame is copied per drawn frame. At rest the middle card runs at its full 30 fps and the side cards at about 12;
+    // while the strand is moving copies are spaced out, because each one can cost a whole screen refresh on integrated graphics.
+    pickFrame() {
+      const now = performance.now(), slow = 1 + (this.level || 0) * 0.6; let best = null, wait = 0;
+      const mid = (this.moving ? 100 : 30) * slow, side = (this.moving ? 350 : 80) * slow;
+      this.meshes.forEach((m, i) => {
+        const t = this.vids && this.vids[i];
+        if (!t || !t.fresh || t.image.readyState < 2) return;
+        const x = Math.abs(m.position.x), late = (now - (t.last || 0)) / (x < m.geometry.parameters.width * 0.55 ? mid : side);
+        if (x < this.W * 1.1 && late >= 1 && late > wait) { best = t; wait = late; }
+      });
+      if (best) { best.fresh = false; best.last = now; best.needsUpdate = true; }
+    }
+
     // shift: how far the strand has slid (px); v: scroll speed 0..1
     update(shift, v) {
       if (!this.ready) return;
-      const x0 = this.xs[0];
+      const x0 = this.xs[0], now = performance.now();
+      if (Math.abs(shift - (this.lastShift || 0)) > 0.4) this.movedAt = now;
+      this.lastShift = shift; this.moving = now - (this.movedAt || -1e4) < 160;
       this.meshes.forEach((m, i) => {
         m.position.set(this.xs[i] - x0 - shift, this.centreY, 0);
         m.renderOrder = -Math.abs(this.xs[i] - x0 - shift);   // nearer cards drawn last
         m.material.uniforms.uV.value = v;
       });
+      this.pickFrame();
       this.renderer.render(this.scene, this.camera);
     }
   }

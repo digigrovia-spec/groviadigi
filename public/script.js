@@ -309,7 +309,7 @@
      Runs every frame while the section is near, so the twist settles after you stop. */
   const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   let wv = 0, wLastY = null, wIdle = 0;
-  // card videos play only while the section is near the screen (never in lite mode, where posters show)
+  // card videos play only while the section is near the screen (devices that start in lite mode show posters until Play is pressed)
   let workVideosOn = false, workPaused = reduce || lite;   // reduced motion and lite start paused; the button can still play them
   const workVideos = $$('.card-video');
   // Pause/play button (WCAG 2.2.2): stops every card video; reduced motion also stops them, live.
@@ -321,7 +321,7 @@
   function playWork(i) { const v = workVideos[i]; if (v && !workPaused && workInView && nearCard(i)) { const p = v.play(); if (p) p.catch(() => {}); } }
   function setWorkVideos(on) { workVideos.forEach((v, i) => { if (on) setTimeout(playWork, i * 90, i); else v.pause(); }); }
   function nearWork(centre) {
-    const reach = innerWidth * .8 + L.cw / 2, was = workNear;
+    const reach = lite ? L.cw * .55 : innerWidth * .8 + L.cw / 2, was = workNear;
     const now = L.cards.map(x => Math.abs(x - centre) < reach);
     if (was && now.every((n, i) => n === was[i])) return;
     workNear = now;
@@ -475,7 +475,7 @@
     rb && rb.startIntro(performance.now() + 250);
   }
 
-  // Frame-rate watchdog: if frames keep taking longer than ~33 ms (under 30 fps), switch to lite mode.
+  // Frame-rate watchdog: if frames keep taking longer than ~33 ms (under 30 fps), first ease the 3D strand, then switch to lite mode.
   // Frames while the page is hidden, during the opening, or while the strand captures its cards don't count.
   let wdLast = 0, wdSum = 0, wdN = 0, wdBad = 0;
   const wdStart = performance.now() + 3500;
@@ -486,14 +486,15 @@
     if (wdN < 60) return;
     const avg = wdSum / wdN; wdSum = 0; wdN = 0;
     wdBad = avg > 33 ? wdBad + 1 : 0;
-    if (wdBad >= 2) goLite();
+    if (wdBad >= 2) { wdBad = 0; if (!(strand && strand.ease())) goLite(); }
   }
   function goLite() {
     lite = true;
     document.documentElement.classList.add('lite');
     if (lenis) { const y = lenis.scroll; lenis.destroy(); lenis = null; window.scrollTo(0, y); }
     if (strand) strand.destroy();
-    workVideos.forEach(v => v.pause()); workVideosOn = false; workPaused = true; syncPauseBtn();
+    workNear = null;   // the plain cards keep playing, one clip at a time; nearWork() works out which on the next frame
+    workVideos.forEach(v => v.pause());
     if (rb) rb.lite = true;
     letters.forEach(el => (el.style.filter = ''));
     offerWrap.style.filter = '';
