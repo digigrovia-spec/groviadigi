@@ -310,8 +310,10 @@
      Runs every frame while the section is near, so the twist settles after you stop. */
   const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   let wv = 0, wLastY = null, wIdle = 0;
-  // card videos play only while the section is near the screen (devices that start in lite mode show posters until Play is pressed)
-  let workVideosOn = false, workPaused = reduce || lite;   // reduced motion and lite start paused; the button can still play them
+  // card videos play only while the section is near the screen (the button can stop them)
+  // clips start by themselves everywhere, phones included, except with reduced motion, Data Saver or 2G
+  const noAutoplay = reduce || !!conn.saveData || /2g/.test(conn.effectiveType || '');
+  let workVideosOn = false, workPaused = noAutoplay;
   const workVideos = $$('.card-video');
   // Pause/play button (WCAG 2.2.2): stops every card video; reduced motion also stops them, live.
   const pauseBtn = $('#workPause');
@@ -322,7 +324,7 @@
   function playWork(i) { const v = workVideos[i]; if (v && !workPaused && workInView && nearCard(i)) { const p = v.play(); if (p) p.catch(() => {}); } }
   function setWorkVideos(on) { workVideos.forEach((v, i) => { if (on) setTimeout(playWork, i * 90, i); else v.pause(); }); }
   function nearWork(centre) {
-    const reach = lite ? L.cw * .55 : innerWidth * .8 + L.cw / 2, was = workNear;
+    const reach = lite ? innerWidth * .5 + L.cw * .3 : innerWidth * .8 + L.cw / 2, was = workNear;
     const now = L.cards.map(x => Math.abs(x - centre) < reach);
     if (was && now.every((n, i) => n === was[i])) return;
     workNear = now;
@@ -349,13 +351,13 @@
   if (strand && !reduce && !lite && window.GroviaIdleGap) addEventListener('load', () => setTimeout(() => window.GroviaIdleGap(8000).then(buildStrand), 2500), { once: true });
   // Download the clips once the visitor is a few screens away, unless Data Saver is on. Files only: starting six video
   // decoders together while the 3D strand begins drawing froze the page for most of a second, so each clip is opened when its card is near.
-  const loadClip = v => { if (v && v.readyState < 2 && v.preload !== 'auto') { v.preload = 'auto'; v.load(); } };
+  const loadClip = v => { if (v && v.paused && v.readyState < 2 && v.preload !== 'auto') { v.preload = 'auto'; v.load(); } };   // never on a playing clip: load() stops it
   if ('IntersectionObserver' in window && $('#work')) {
     const c = navigator.connection || {}, io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
       if (reduce || lite || c.saveData || /2g/.test(c.effectiveType || '')) return;
-      workVideos.forEach((v, i) => setTimeout(() => { const f = v.querySelector('source'); if (f && v.readyState < 2) fetch(f.src, { priority: 'low' }).then(r => r.blob()).catch(() => {}); }, i * 150));
+      workVideos.forEach((v, i) => setTimeout(() => { const f = [...v.querySelectorAll('source')].find(x => !x.media || matchMedia(x.media).matches); if (f && v.readyState < 2) fetch(f.src, { priority: 'low' }).then(r => r.blob()).catch(() => {}); }, i * 150));
     }, { rootMargin: '250% 0px' });
     io.observe($('#work'));
   }
@@ -598,15 +600,14 @@
 })();
 
 
-/* Prototype clips: play only while on screen; never autoplay with reduced motion, lite mode or Data Saver.
+/* Prototype clips: play only while on screen; never autoplay with reduced motion or Data Saver.
    Every clip has its own play/pause button, and one button pauses or resumes them all. */
 (() => {
   const vids = [...document.querySelectorAll('.demo-video')];
   if (!vids.length) return;
   const rmq = matchMedia('(prefers-reduced-motion: reduce)');
   const conn = navigator.connection || {};
-  const lite = document.documentElement.classList.contains('lite');
-  let allPaused = rmq.matches || lite || !!conn.saveData;
+  let allPaused = rmq.matches || !!conn.saveData;
   const allBtn = document.getElementById('demoAll');
   const userPaused = new WeakSet(), userPlayed = new WeakSet(), onScreen = new WeakSet();
   const btnOf = v => v.parentElement.querySelector('.demo-btn');
@@ -616,14 +617,11 @@
   // phones: only the clip most in view plays, so one video decodes at a time
   function topClip() { let best = null, r = 0; vids.forEach(v => { const x = ratio.get(v) || 0; if (onScreen.has(v) && x > r) { r = x; best = v; } }); return best; }
   function want(v) { const ok = onScreen.has(v) && !userPaused.has(v) && (!allPaused || userPlayed.has(v)); return ok && (innerWidth > 560 || userPlayed.has(v) || v === topClip()); }
-  function apply(v, now) { if (want(v)) { if (v.paused) { if (!now && Date.now() - lastScroll < 250) return; if (v.preload !== 'auto') v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); } } else if (!v.paused) v.pause(); }
+  function apply(v) { if (want(v)) { if (v.paused) { if (v.preload !== 'auto') v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); } } else if (!v.paused) v.pause(); }
   function syncAll() { allBtn.textContent = allPaused ? 'Play all clips' : 'Pause all clips'; }
   vids.forEach(v => { v.addEventListener('play', () => sync(v)); v.addEventListener('pause', () => sync(v));
-    btnOf(v).addEventListener('click', () => { if (v.paused) { userPaused.delete(v); userPlayed.add(v); onScreen.add(v); apply(v, true); } else { userPlayed.delete(v); userPaused.add(v); v.pause(); } }); });
-  allBtn.addEventListener('click', () => { allPaused = !allPaused; vids.forEach(v => { userPaused.delete(v); userPlayed.delete(v); apply(v, true); }); syncAll(); });
-  // start clips only once scrolling pauses (decoding a video mid-scroll costs frames); pausing is immediate
-  let lastScroll = 0, settleT;
-  addEventListener('scroll', () => { lastScroll = Date.now(); clearTimeout(settleT); settleT = setTimeout(() => vids.forEach(v => apply(v)), 260); }, { passive: true });
+    btnOf(v).addEventListener('click', () => { if (v.paused) { userPaused.delete(v); userPlayed.add(v); onScreen.add(v); apply(v); } else { userPlayed.delete(v); userPaused.add(v); v.pause(); } }); });
+  allBtn.addEventListener('click', () => { allPaused = !allPaused; vids.forEach(v => { userPaused.delete(v); userPlayed.delete(v); apply(v); }); syncAll(); });
   rmq.addEventListener && rmq.addEventListener('change', e => { if (e.matches) { allPaused = true; vids.forEach(v => { userPlayed.delete(v); apply(v); }); syncAll(); } });
   const io = new IntersectionObserver(es => { es.forEach(e => { ratio.set(e.target, e.intersectionRatio); if (e.isIntersecting && e.intersectionRatio >= .35) onScreen.add(e.target); else onScreen.delete(e.target); }); vids.forEach(v => apply(v)); }, { threshold: [0, .35, .6, .85, 1] });
   vids.forEach(v => io.observe(v));
@@ -633,7 +631,8 @@
 /* Posters: fetched when their video comes near the screen, not at page load. */
 (() => {
   const vids = document.querySelectorAll('video[data-poster]');
-  const set = v => { v.poster = v.dataset.poster; };
+  const tall = matchMedia('(max-width:560px)').matches;
+  const set = v => { v.poster = (tall && v.dataset.posterTall) || v.dataset.poster; };
   if (!('IntersectionObserver' in window)) { vids.forEach(set); return; }
   // watch the containers: the card rails clip their contents, so a margin on the videos themselves would not count
   const boxOf = v => v.closest('#work, .demo-grid, .promo-frame') || v;

@@ -7,8 +7,9 @@
 (() => {
   const THREE_URL = '/vendor/three-r128.min.js';
   // Scroll-aware idle wait: setting up the strand takes a few frames, so it runs between scrolls.
-  let lastScroll = 0;
-  addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true });
+  let lastScroll = 0, lastActive = 0;
+  addEventListener("scroll", () => { lastScroll = lastActive = performance.now(); }, { passive: true });
+  addEventListener("pointermove", () => { lastActive = performance.now(); }, { passive: true });
   const idleGap = (maxWait = 20000) => new Promise(res => {
     const t0 = performance.now();
     const tick = () => {
@@ -149,11 +150,21 @@
         this.ready = true;
         this.update(0, 0);   // draw once now, so shaders compile here and not when the section scrolls in
         this.host.classList.add('strand-on');
+        this.keepWarm();
       } catch (e) {
         this.failed = true;
         if (this.canvas) this.canvas.remove();
       }
       this.busy = false;
+    }
+
+    // Laptops with two graphics chips put the fast one to sleep when nothing uses it, and waking it froze the page for most of a
+    // second just as the cards scrolled in. Redrawing once a second keeps it awake, until the visitor has been still for a minute.
+    keepWarm() {
+      if (this.failed) return;
+      const now = performance.now();
+      if (!document.hidden && now - this.drawnAt > 700 && now - lastActive < 60000) { this.renderer.render(this.scene, this.camera); this.renderer.getContext().flush(); this.drawnAt = now; }   // flush: off screen, the browser would hold the draw back
+      setTimeout(() => this.keepWarm(), 800);
     }
 
     // Draw each card's overlay (title bar, badge, label, sheen) to a texture from the live layout.
@@ -265,7 +276,7 @@
     // while the strand is moving copies are spaced out, because each one can cost a whole screen refresh on integrated graphics.
     pickFrame() {
       const now = performance.now(), slow = 1 + (this.level || 0) * 0.6; let best = null, wait = 0;
-      const mid = (this.moving ? 100 : 30) * slow, side = (this.moving ? 350 : 80) * slow;
+      const mid = (this.moving ? 66 : 30) * slow, side = (this.moving ? 260 : 80) * slow;
       this.meshes.forEach((m, i) => {
         const t = this.vids && this.vids[i];
         if (!t || !t.fresh || t.image.readyState < 2) return;
@@ -288,6 +299,7 @@
       });
       this.pickFrame();
       this.renderer.render(this.scene, this.camera);
+      this.drawnAt = now;
     }
   }
   window.GroviaStrand = Strand;
