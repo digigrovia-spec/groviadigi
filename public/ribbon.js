@@ -65,7 +65,9 @@
     // band: {w, h, top, bottom} in CSS px of the canvas; the loop fits between top and bottom
     layout(band) {
       const { w, h, top, bottom } = band;
-      const dpr = this.lite ? 1 : Math.min(2, window.devicePixelRatio || 1);   // lite: draw at 1x
+      let dpr = this.lite ? 1 : Math.min(2, window.devicePixelRatio || 1);   // lite: draw at 1x
+      // a big retina screen is over 4.5 million pixels, redrawn every frame: 1.5x looks the same on these smooth curves
+      if (w * h * dpr * dpr > 4.5e6) dpr = Math.max(1, Math.min(dpr, 1.5));
       this.dpr = dpr; this.w = w; this.h = h;
       this.c.width = Math.round(w * dpr); this.c.height = Math.round(h * dpr);
       const mobile = w <= 820;

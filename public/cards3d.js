@@ -275,12 +275,12 @@
       if (best) { best.fresh = false; best.last = now; best.needsUpdate = true; }
     }
 
-    // shift: how far the strand has slid (px); v: scroll speed 0..1
-    update(shift, v) {
+    // shift: how far the strand has slid (px); v: scroll speed 0..1; scrolling: the page itself is moving
+    update(shift, v, scrolling) {
       if (!this.ready) return;
       const x0 = this.xs[0], now = performance.now();
-      if (Math.abs(shift - (this.lastShift || 0)) > 0.4) this.movedAt = now;
-      this.lastShift = shift; this.moving = now - (this.movedAt || -1e4) < 160;
+      if (scrolling) this.movedAt = now;
+      this.moving = now - (this.movedAt || -1e4) < 160;
       this.meshes.forEach((m, i) => {
         m.position.set(this.xs[i] - x0 - shift, this.centreY, 0);
         m.renderOrder = -Math.abs(this.xs[i] - x0 - shift);   // nearer cards drawn last

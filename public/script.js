@@ -113,7 +113,7 @@
   const hero = $('.hero'), heroTitle = $('#heroHead'), heroBottom = $('#heroBottom');
   const sticky = $('.hero-sticky'), canvas = $('#ribbonCanvas');
   const rb = window.GroviaRibbon && canvas ? new window.GroviaRibbon(canvas, { reduce, lite }) : null;
-  let heroP = 0;
+  let heroP = 0, rbLastStill = false;                    // rbLastStill: reduced motion has drawn its one still ribbon
   const intro = $('#intro'), introSticky = $('#introSticky'), introScene = $('#introScene');
   const stage = $('#stage'), horizon = $('#horizon'), wordWrap = $('#wordWrap');
   // dive square: a full-size violet box plus a light layer that fades in on top (both composited, no repaint)
@@ -140,6 +140,7 @@
       const bottom = bottomTop - 10;                     // the ribbon stays clear of the text below
       heroTitle.style.transform = ht; heroBottom.style.transform = hb;
       rb.layout({ w: sticky.clientWidth, h: sticky.clientHeight, top, bottom });
+      rbLastStill = false;                               // a new layout clears the canvas
     }
     L.intro = { t: top(intro), h: intro.offsetHeight };
     // intro geometry, from offsets so the running animations don't skew it
@@ -325,7 +326,7 @@
     const now = L.cards.map(x => Math.abs(x - centre) < reach);
     if (was && now.every((n, i) => n === was[i])) return;
     workNear = now;
-    if (!lite) now.forEach((n, i) => { if (n) loadClip(workVideos[i]); });   // even when paused, so a card never slides in empty
+    if (!lite) now.forEach((n, i) => { if (n && !(was && was[i])) setTimeout(loadClip, was ? 0 : i * 160, workVideos[i]); });   // even when paused, so a card never slides in empty
     if (workVideosOn) now.forEach((n, i) => { if (!workVideos[i]) return; if (n) playWork(i); else workVideos[i].pause(); });
   }
   function syncPauseBtn() { if (!pauseBtn) return; const off = workPaused; pauseBtn.textContent = off ? 'Play videos' : 'Pause videos'; }
@@ -346,14 +347,15 @@
   // Build the strand early, in idle time while the page is still: starting WebGL blocks the page for a moment, so it must not land mid-scroll.
   const buildStrand = () => { if (strand && !reduce && !lite && !strand.ready) strand.init().then(() => { wIdle = 0; wLastY = null; }); };
   if (strand && !reduce && !lite && window.GroviaIdleGap) addEventListener('load', () => setTimeout(() => window.GroviaIdleGap(8000).then(buildStrand), 2500), { once: true });
-  // buffer the clips once the visitor is a few screens away, one after another, unless Data Saver is on
+  // Download the clips once the visitor is a few screens away, unless Data Saver is on. Files only: starting six video
+  // decoders together while the 3D strand begins drawing froze the page for most of a second, so each clip is opened when its card is near.
   const loadClip = v => { if (v && v.readyState < 2 && v.preload !== 'auto') { v.preload = 'auto'; v.load(); } };
   if ('IntersectionObserver' in window && $('#work')) {
     const c = navigator.connection || {}, io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
       if (reduce || lite || c.saveData || /2g/.test(c.effectiveType || '')) return;
-      workVideos.forEach((v, i) => setTimeout(() => window.GroviaIdleGap ? window.GroviaIdleGap(2000).then(() => { if (v.paused) loadClip(v); }) : loadClip(v), i * 250));
+      workVideos.forEach((v, i) => setTimeout(() => { const f = v.querySelector('source'); if (f && v.readyState < 2) fetch(f.src, { priority: 'low' }).then(r => r.blob()).catch(() => {}); }, i * 150));
     }, { rootMargin: '250% 0px' });
     io.observe($('#work'));
   }
@@ -373,7 +375,7 @@
     let nearest = 0, nd = 1e9;
     if (strand && strand.ready && !lite) {
       // the WebGL strand draws the cards; the HTML cards only supply layout
-      strand.update(shift, wv);
+      if (y + vh > L.work.t - 2) strand.update(shift, wv, Math.abs(dy) > .4);   // nothing to draw until its top edge is on screen
       for (let i = 0; i < cards.length; i++) { const ad = Math.abs(L.cards[i] - centre); if (ad < nd) { nd = ad; nearest = i; } }
     } else {
     cardsEl.style.transform = `translate3d(${(-shift).toFixed(1)}px,0,0)`;
@@ -449,7 +451,6 @@
   });
 
   /* ---------- the ribbon: drawn every frame while the hero is on screen ---------- */
-  let rbLastStill = false;
   function animateRibbon(now) {
     if (!rb) return;
     const y = lenis ? lenis.scroll : scrollY;

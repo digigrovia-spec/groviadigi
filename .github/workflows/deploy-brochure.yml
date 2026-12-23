@@ -24,6 +24,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # new page + old cached script is a broken page: give every css and js link a version
+      - name: Version scripts and styles
+        run: python3 tools/stamp-assets.py public
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
