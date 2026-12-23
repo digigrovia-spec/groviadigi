@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" id="gd-csp" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'self' https://crm.groviadigi.in https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.doubleclick.net https://www.google.com https://*.clarity.ms https://c.bing.com https://www.facebook.com https://connect.facebook.net https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; frame-src https://www.googletagmanager.com https://www.facebook.com https://td.doubleclick.net; form-action 'none'; base-uri 'self'; object-src 'none'">
+<script id="gd-consent-default">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('set','ads_data_redaction',true);try{var c=JSON.parse(localStorage.getItem('gd_consent')||'null');if(c&&c.v==='2026-11'){var m=c.marketing?'granted':'denied';gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:m,ad_user_data:m,ad_personalization:m});}}catch(e){}</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P6F4467Z');</script>
+<!-- End Google Tag Manager -->
 <title>Growth dashboard prototype (sample data) | Groviadigi</title>
 <meta name="description" content="Try a sample growth dashboard: leads by channel, lead scores built from rules you can adjust, and deals that lose probability when quiet.">
 <link rel="canonical" href="https://www.groviadigi.in/prototypes/growth-dashboard/">
@@ -20,9 +24,13 @@
 <script src="/prototypes/shared/demo.js" defer></script>
 <script src="/prototypes/growth-dashboard/app.js" defer></script>
 </head>
-<body>
+<body data-clarity-mask="true">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6F4467Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<script src="/consent.js" defer></script>
 <a class="skip" href="#main">Skip to content</a>
-<div class="demo-banner" role="region" aria-label="Demo notice"><span class="demo-pill">Demo</span><span class="msg">Sample data. Your changes stay on this page until you reload or reset. Nothing is stored, sent or connected.</span><a href="/prototypes/">All prototypes</a><button type="button" data-demo="about" aria-expanded="false" aria-controls="demoAbout">What this demo can't do</button><button type="button" data-demo="reset">Reset demo</button></div>
+<div class="demo-banner" role="region" aria-label="Demo notice"><span class="demo-pill">Demo</span><span class="msg">Sample data. Your changes stay on this page until you reload or reset. Nothing you enter is stored, sent or connected.</span><a href="/prototypes/">All prototypes</a><button type="button" data-demo="about" aria-expanded="false" aria-controls="demoAbout">What this demo can't do</button><button type="button" data-demo="reset">Reset demo</button></div>
 <section id="demoAbout" class="demo-about" hidden><h2>About this demo</h2><ul>
 <li>Every lead, deal and figure is made up. Nothing is read from an ad account, website or CRM.</li>
 <li>The five scoring rules and the decay rule are fixed samples. A real build uses rules agreed with your team.</li>
@@ -112,5 +120,6 @@
 <aside class="drawer" id="drawer" aria-labelledby="dwTitle" hidden tabindex="-1">
   <div class="dw-inner" id="dwBody"></div>
 </aside>
+<footer class="demo-foot"><nav class="demo-links" aria-label="Footer"><a href="/">Groviadigi</a><a href="/prototypes/">All prototypes</a><a href="/privacy/">Privacy</a></nav></footer>
 </body>
 </html>

@@ -8,11 +8,6 @@ three.js r128 (vendor/three-r128.min.js)
   Copyright 2010-2021 Three.js Authors. MIT License.
   https://github.com/mrdoob/three.js/blob/r128/LICENSE
 
-html2canvas 1.4.1 (vendor/html2canvas-1.4.1.min.js)
-  Copyright (c) 2022 Niklas von Hertzen. MIT License.
-  https://github.com/niklasvh/html2canvas/blob/master/LICENSE
-  Bundles tslib, Copyright (c) Microsoft Corporation, 0BSD License.
-
 Lenis 1.1.13 (vendor/lenis-1.1.13.min.js)
   Copyright (c) darkroom.engineering. MIT License.
   https://github.com/darkroomengineering/lenis/blob/main/LICENSE

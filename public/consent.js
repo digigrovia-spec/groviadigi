@@ -73,7 +73,7 @@
 
   // ---------- banner ----------
   let box;
-  const CSS = `#gd-cc{position:fixed!important;z-index:2147483000!important;display:block!important;visibility:visible!important;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:440px;margin-left:auto;background:#0D0B26;color:#E6E3FF;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;box-shadow:0 24px 60px -20px rgba(13,11,38,.7);font:500 14px/1.55 Manrope,system-ui,sans-serif;animation:gdIn .35s ease both}
+  const CSS = `#gd-cc{position:fixed!important;z-index:2147483000!important;display:block!important;visibility:visible!important;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:440px;margin-top:0;margin-left:auto;text-align:left;background:#0D0B26;color:#E6E3FF;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;box-shadow:0 24px 60px -20px rgba(13,11,38,.7);font:500 14px/1.55 Manrope,system-ui,sans-serif;animation:gdIn .35s ease both}
 @keyframes gdIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #gd-cc.out{animation:none;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s}
 #gd-cc h2{margin:0 0 6px;font-size:16px;font-weight:800;color:#fff;letter-spacing:-.01em}

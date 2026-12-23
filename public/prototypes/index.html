@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" id="gd-csp" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net https://unpkg.com https://cdnjs.cloudflare.com; connect-src 'self' https://crm.groviadigi.in https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.doubleclick.net https://www.google.com https://*.clarity.ms https://c.bing.com https://www.facebook.com https://connect.facebook.net https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; frame-src https://www.googletagmanager.com https://www.facebook.com https://td.doubleclick.net; form-action 'none'; base-uri 'self'; object-src 'none'">
+<script id="gd-consent-default">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('set','ads_data_redaction',true);try{var c=JSON.parse(localStorage.getItem('gd_consent')||'null');if(c&&c.v==='2026-11'){var m=c.marketing?'granted':'denied';gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:m,ad_user_data:m,ad_personalization:m});}}catch(e){}</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P6F4467Z');</script>
+<!-- End Google Tag Manager -->
 <title>Interactive prototypes (sample data) | Groviadigi</title>
-<meta name="description" content="Six clickable prototypes of software we build, from a call desk to a books assistant. Made-up data, no real connections, nothing saved.">
+<meta name="description" content="Six clickable prototypes of software we build, from a call desk to a books assistant. Made-up data, no real connections, and nothing you enter is saved.">
 <link rel="canonical" href="https://www.groviadigi.in/prototypes/">
 <meta property="og:title" content="Interactive prototypes (sample data) | Groviadigi">
 <meta property="og:description" content="Six clickable prototypes of software we build. Made-up data, no real connections.">
@@ -18,9 +22,13 @@
 <link rel="stylesheet" href="/prototypes/shared/demo.css">
 <link rel="stylesheet" href="/prototypes/hub/hub.css">
 </head>
-<body>
+<body data-clarity-mask="true">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6F4467Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<script src="/consent.js" defer></script>
 <a class="skip" href="#main">Skip to content</a>
-<div class="demo-banner" role="region" aria-label="Demo notice"><span class="demo-pill">Demo</span><span class="msg">Every prototype uses made-up names and numbers. Nothing is saved, sent or connected.</span><a href="/">Back to groviadigi.in</a></div>
+<div class="demo-banner" role="region" aria-label="Demo notice"><span class="demo-pill">Demo</span><span class="msg">Every prototype uses made-up names and numbers. Nothing you enter is saved, sent or connected.</span><a href="/">Back to groviadigi.in</a></div>
 
 <header class="hub-head">
   <a class="hub-logo" href="/"><img src="/assets/monogram.svg" alt="" width="34" height="34"><span>Groviadigi</span></a>
@@ -30,29 +38,29 @@
 </header>
 
 <main id="main" class="hub-main">
-  <div class="clipbar"><p id="clipNote">Each card has a 12-second silent preview, recorded from that prototype on this site with its made-up sample data. Nothing in it is a client system. Clips play while on screen; they stay paused if your device asks for reduced motion or Data Saver.</p><button type="button" class="clip-all" id="clipAll" aria-pressed="false">Pause all clips</button></div>
+  <div class="clipbar"><p id="clipNote">Each card has a 12-second silent preview, recorded from that prototype on this site with its made-up sample data. Nothing in it is a client system. Clips play while on screen; they stay paused if your device asks for reduced motion or Data Saver.</p><button type="button" class="clip-all" id="clipAll">Pause all clips</button></div>
   <ul class="cards" role="list">
-    <li class="card t-call"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/dialer.jpg" aria-describedby="clipNote" aria-label="Call dialer with post-call summaries (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/dialer.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-pressed="false" aria-label="Play: Call dialer with post-call summaries"><span aria-hidden="true"></span></button></div><a href="/prototypes/call-desk/">
+    <li class="card t-call"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/dialer.jpg" aria-describedby="clipNote" aria-label="Call dialer with post-call summaries (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/dialer.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-label="Play: Call dialer with post-call summaries"><span aria-hidden="true"></span></button></div><a href="/prototypes/call-desk/">
       <span class="tag">Sales calls</span><h2>Call desk</h2>
       <p>Pick a contact, run a simulated call, log the outcome in two taps and set the follow-up.</p>
       <span class="try">Open prototype <span aria-hidden="true">→</span></span></a></li>
-    <li class="card t-growth"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/growth.jpg" aria-describedby="clipNote" aria-label="Growth dashboard with explainable lead scores (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/growth.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-pressed="false" aria-label="Play: Growth dashboard with explainable lead scores"><span aria-hidden="true"></span></button></div><a href="/prototypes/growth-dashboard/">
+    <li class="card t-growth"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/growth.jpg" aria-describedby="clipNote" aria-label="Growth dashboard with explainable lead scores (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/growth.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-label="Play: Growth dashboard with explainable lead scores"><span aria-hidden="true"></span></button></div><a href="/prototypes/growth-dashboard/">
       <span class="tag">Reporting</span><h2>Growth dashboard</h2>
       <p>Leads by channel, a lead score broken into rules you can change, and deals that cool off when they go quiet.</p>
       <span class="try">Open prototype <span aria-hidden="true">→</span></span></a></li>
-    <li class="card t-review"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/review.jpg" aria-describedby="clipNote" aria-label="Review console for AI drafts (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/review.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-pressed="false" aria-label="Play: Review console for AI drafts"><span aria-hidden="true"></span></button></div><a href="/prototypes/review-console/">
+    <li class="card t-review"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/review.jpg" aria-describedby="clipNote" aria-label="Review console for AI drafts (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/review.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-label="Play: Review console for AI drafts"><span aria-hidden="true"></span></button></div><a href="/prototypes/review-console/">
       <span class="tag">Outreach</span><h2>Review console</h2>
       <p>Researched facts show where they came from. A person edits the AI draft, and nothing goes out on its own.</p>
       <span class="try">Open prototype <span aria-hidden="true">→</span></span></a></li>
-    <li class="card t-content"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/content.jpg" aria-describedby="clipNote" aria-label="Content pipeline with checks (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/content.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-pressed="false" aria-label="Play: Content pipeline with checks"><span aria-hidden="true"></span></button></div><a href="/prototypes/content-pipeline/">
+    <li class="card t-content"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/content.jpg" aria-describedby="clipNote" aria-label="Content pipeline with checks (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/content.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-label="Play: Content pipeline with checks"><span aria-hidden="true"></span></button></div><a href="/prototypes/content-pipeline/">
       <span class="tag">Content</span><h2>Content pipeline</h2>
       <p>From keyword to brief, draft, fact and originality checks, then editor approval.</p>
       <span class="try">Open prototype <span aria-hidden="true">→</span></span></a></li>
-    <li class="card t-team"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/ops.jpg" aria-describedby="clipNote" aria-label="Team operations board (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/ops.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-pressed="false" aria-label="Play: Team operations board"><span aria-hidden="true"></span></button></div><a href="/prototypes/team-board/">
+    <li class="card t-team"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/ops.jpg" aria-describedby="clipNote" aria-label="Team operations board (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/ops.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-label="Play: Team operations board"><span aria-hidden="true"></span></button></div><a href="/prototypes/team-board/">
       <span class="tag">Operations</span><h2>Team board</h2>
       <p>Work by person, capacity at a glance, tasks you can move, and a flag for missing timesheets.</p>
       <span class="try">Open prototype <span aria-hidden="true">→</span></span></a></li>
-    <li class="card t-books"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/ledger.jpg" aria-describedby="clipNote" aria-label="Accounting assistant that asks first (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/ledger.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-pressed="false" aria-label="Play: Accounting assistant that asks first"><span aria-hidden="true"></span></button></div><a href="/prototypes/books-assistant/">
+    <li class="card t-books"><div class="clip"><video class="hub-video" muted loop playsinline preload="none" width="960" height="600" poster="/work/demos/ledger.jpg" aria-describedby="clipNote" aria-label="Accounting assistant that asks first (12-second silent preview recorded from this prototype, made-up sample data)"><source src="/work/demos/ledger.mp4" type="video/mp4"></video><button type="button" class="clip-btn" aria-label="Play: Accounting assistant that asks first"><span aria-hidden="true"></span></button></div><a href="/prototypes/books-assistant/">
       <span class="tag">Accounting</span><h2>Books assistant</h2>
       <p>Ask questions of sample books, check that debits equal credits, and approve an entry before it is written.</p>
       <span class="try">Open prototype <span aria-hidden="true">→</span></span></a></li>
@@ -64,13 +72,13 @@
       <li>They show how a workflow feels to use. They are not finished products, and none is for sale as it stands.</li>
       <li>All names, companies and figures are invented. No client data is used.</li>
       <li>There are no real connections: no phone line, email, CRM, accounting software or AI model. Results that would come from those are sample responses.</li>
-      <li>Reset or reload a prototype and it starts again. Nothing you do is stored.</li>
+      <li>Reset or reload a prototype and it starts again. Nothing you enter is stored.</li>
       <li>A real build is shaped around your process and connects to the tools you already use.</li>
     </ul>
     <p class="cta"><a class="btn" href="/#contact">Talk to us about your workflow</a></p>
   </section>
 </main>
-<footer class="hub-foot"><p>Groviadigi · Your Vision. Our Development.</p></footer>
+<footer class="hub-foot"><nav class="demo-links" aria-label="Footer"><a href="/privacy/">Privacy</a></nav><p>Groviadigi · Your Vision. Our Development.</p></footer>
 <script src="/prototypes/hub/hub.js" defer></script>
 </body>
 </html>

@@ -47,3 +47,7 @@ html{scroll-padding-top:calc(var(--demo-banner-h,0px) + 12px)}
 .toast .toast-x:hover{opacity:1}
 @media (pointer:coarse){.toast .toast-x{min-width:44px;min-height:44px}}
 @media (max-height:560px){.toasts{gap:6px;bottom:max(8px,env(safe-area-inset-bottom))}.toast{padding:4px 6px 4px 12px;font-size:13px;gap:6px}}
+/* footer links; consent.js adds "Cookie settings" to the nav */
+.demo-foot{padding:20px 16px 28px;font-size:14px}
+.demo-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.demo-links a{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}

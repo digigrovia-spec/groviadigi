@@ -6,7 +6,7 @@
    page keeps the plain HTML cards. */
 (() => {
   const THREE_URL = '/vendor/three-r128.min.js';
-  // Scroll-aware idle wait: html2canvas copies the page for every card, so captures run between scrolls.
+  // Scroll-aware idle wait: setting up the strand takes a few frames, so it runs between scrolls.
   let lastScroll = 0;
   addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true });
   const idleGap = (maxWait = 20000) => new Promise(res => {
@@ -20,12 +20,48 @@
     tick();
   });
   window.GroviaIdleGap = idleGap;
-  const H2C_URL = '/vendor/html2canvas-1.4.1.min.js';
   const load = src => new Promise((ok, fail) => {
     if ([...document.scripts].some(s => s.src === src)) return ok();
     const s = document.createElement('script'); s.src = src; s.async = true;
     s.onload = ok; s.onerror = fail; document.head.appendChild(s);
   });
+
+  function drawOverlay(card, scale) {
+    const w = card.offsetWidth, h = card.offsetHeight;
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(w * scale); cv.height = Math.round(h * scale);
+    const g = cv.getContext('2d');
+    g.scale(scale, scale);
+    const pos = el => { let x = 0, y = 0, e = el; while (e && e !== card) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y, el.offsetWidth, el.offsetHeight]; };
+    const pill = (x, y, bw, bh, r) => { r = Math.min(r, bw / 2, bh / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + bw, y, x + bw, y + bh, r); g.arcTo(x + bw, y + bh, x, y + bh, r); g.arcTo(x, y + bh, x, y, r); g.arcTo(x, y, x + bw, y, r); g.closePath(); };
+    const text = el => {
+      const s = getComputedStyle(el), [x, y, , bh] = pos(el);
+      g.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; g.fillStyle = s.color; g.textBaseline = 'alphabetic';
+      const m = g.measureText(el.textContent), up = m.fontBoundingBoxAscent || parseFloat(s.fontSize), dn = m.fontBoundingBoxDescent || 0;
+      g.fillText(el.textContent, x + parseFloat(s.paddingLeft), y + bh / 2 + (up - dn) / 2);
+    };
+    const bar = card.querySelector('.ui-bar');
+    if (bar) {
+      const s = getComputedStyle(bar), [x, y, bw, bh] = pos(bar);
+      g.fillStyle = s.backgroundColor; g.fillRect(x, y, bw, bh);
+      bar.querySelectorAll('i').forEach(d => { const [dx, dy, dw] = pos(d); g.fillStyle = getComputedStyle(d).backgroundColor; g.beginPath(); g.arc(dx + dw / 2, dy + dw / 2, dw / 2, 0, 7); g.fill(); });
+      bar.querySelectorAll('span').forEach(text);
+    }
+    card.querySelectorAll('.case-badge,.card-label').forEach(el => {
+      const [x, y, bw, bh] = pos(el);
+      if (el.classList.contains('card-label')) {   // box-shadow: 0 8px 24px -10px, drawn from a shape parked off the canvas
+        g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 24 * scale; g.shadowOffsetX = 5000 * scale; g.shadowOffsetY = 8 * scale;
+        pill(x + 10 - 5000, y + 10, bw - 20, Math.max(2, bh - 20), 99); g.fill(); g.restore();
+      }
+      g.fillStyle = getComputedStyle(el).backgroundColor; pill(x, y, bw, bh, 99); g.fill(); text(el);
+    });
+    // the .card::after sheen: linear-gradient(115deg, ...)
+    const a = 115 * Math.PI / 180, sx = Math.sin(a), sy = -Math.cos(a), len = (Math.abs(w * sx) + Math.abs(h * sy)) / 2;
+    const sheen = g.createLinearGradient(w / 2 - sx * len, h / 2 - sy * len, w / 2 + sx * len, h / 2 + sy * len);
+    [[0, .18], [.35, 0], [.7, 0], [1, .06]].forEach(([o, v]) => sheen.addColorStop(o, `rgba(255,255,255,${v})`));
+    g.fillStyle = sheen; g.fillRect(0, 0, w, h);
+    return cv;
+  }
 
   const VERT = `
     #define PI 3.141592653589793
@@ -60,6 +96,8 @@
     uniform sampler2D uMap;
     uniform sampler2D uVid;   // the card's video, when it has one
     uniform float uHasVid;
+    uniform float uVidOn;     // 0 until the video has a frame; the card's own colour shows meanwhile
+    uniform vec3 uBg;
     uniform vec4 uVidUV;      // xy: scale, zw: offset, so the video covers the card without stretching
     uniform vec2 uSize;
     uniform float uR;
@@ -70,8 +108,8 @@
       vec4 tex = texture2D(uMap, vUv);
       if (uHasVid > 0.5) {
         // the captured card is a transparent overlay (title bar, labels) drawn over the playing video
-        vec3 v = texture2D(uVid, vUv * uVidUV.xy + uVidUV.zw).rgb;
-        tex = vec4(mix(v, tex.rgb, tex.a), 1.0);
+        vec3 v = mix(uBg, texture2D(uVid, vUv * uVidUV.xy + uVidUV.zw).rgb, uVidOn);
+        tex = vec4(v * (1.0 - tex.a) + tex.rgb, 1.0);   // the overlay is premultiplied, so its edges blend cleanly
       }
       vec2 p = (vUv - 0.5) * uSize;
       float d = box(p, uSize * 0.5, uR);
@@ -91,8 +129,8 @@
       if (this.ready || this.busy || this.failed) return;
       this.busy = true;
       try {
-        await Promise.all([load(THREE_URL), load(H2C_URL)]);
-        if (!window.THREE || !window.html2canvas) throw new Error('libraries missing');
+        await load(THREE_URL);
+        if (!window.THREE) throw new Error('libraries missing');
         const T = window.THREE;
         const canvas = document.createElement('canvas');
         canvas.className = 'strand-canvas';
@@ -109,6 +147,7 @@
         if (this.failed) { this.busy = false; return; }   // lite mode was switched on meanwhile
         this.layout();
         this.ready = true;
+        this.update(0, 0);   // draw once now, so shaders compile here and not when the section scrolls in
         this.host.classList.add('strand-on');
       } catch (e) {
         this.failed = true;
@@ -117,48 +156,30 @@
       this.busy = false;
     }
 
-    // draw each HTML card to a texture, flat (without its scroll transform).
-    // The live page is never touched: html2canvas works on its own copy of the page, where the
-    // cards are made visible and flat. Touching the live cards (as before) flashed the plain HTML
-    // cards over the strand for a moment, which read as a glitch.
+    // Draw each card's overlay (title bar, badge, label, sheen) to a texture from the live layout.
+    // offset* sizes ignore the scroll transforms, so the live page is only read, never changed.
     async capture() {
       const T = window.THREE;
-      const textures = [];
       const scale = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1));
-      // html2canvas finds the text baseline with a test <img>; the page sets img{display:block},
-      // which throws that off and drops every line of text a few pixels (the badge text fell
-      // out of its pill). Undo the rule only while capturing. The one <img> on the page sits absolutely
-      // positioned in the blog card, so switching it to inline moves nothing.
-      const fix = document.createElement("style");
-      fix.textContent = "img{display:inline!important}";
-      document.head.appendChild(fix);
-      try {
-      for (const card of this.cards) {
-        const cv = await window.html2canvas(card, {
-          scale, backgroundColor: null, logging: false, useCORS: true,
-          // copy only what the card needs; skipping the rest of the page keeps each capture short
-          ignoreElements: el => el.tagName === 'VIDEO' || (el !== card && !el.contains(card) && !card.contains(el) && /^(SECTION|HEADER|FOOTER|NAV|ASIDE|CANVAS)$/.test(el.tagName)),
-          onclone: doc => {
-            const host = doc.querySelector(".work-sticky"); if (host) host.classList.remove("strand-on");
-            const rail = doc.getElementById("cards"); if (rail) rail.style.transform = "none";
-            doc.querySelectorAll(".card").forEach((c, k) => { c.style.transform = "none"; if (this.cards[k] && this.cards[k].querySelector(".card-video")) c.style.background = "transparent"; });
-          },
-        });
-        const tex = new T.CanvasTexture(cv);
+      const textures = this.cards.map(card => {
+        const tex = new T.CanvasTexture(drawOverlay(card, scale));
+        tex.premultiplyAlpha = true;
         tex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
         tex.minFilter = T.LinearMipmapLinearFilter;
         tex.generateMipmaps = true;
-        textures.push(tex);
-        await idleGap();       // each capture blocks the main thread ~100ms: run the next one only while nobody is scrolling
-      }
-      } finally { fix.remove(); }
+        return tex;
+      });
       const old = this.textures; this.textures = textures;
       // one live texture per card video
-      if (!this.vids) this.vids = this.cards.map(c => {
+      if (!this.vids) this.vids = this.cards.map((c, i) => {
         const v = c.querySelector(".card-video");
         if (!v) return null;
         const t = new T.VideoTexture(v);
         t.minFilter = T.LinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = false;
+        // three only uploads frames while a video plays: upload the first one by hand, so a paused clip shows too
+        const first = () => { if (this.failed) return; t.needsUpdate = true; const m = this.meshes && this.meshes[i]; if (m) { m.material.uniforms.uVidOn.value = 1; m.material.uniforms.uVidUV.value = this.coverUV(t, m.geometry.parameters.width, m.geometry.parameters.height); } };
+        if (v.readyState >= 2) first();
+        v.addEventListener('loadeddata', first);
         return t;
       });
       old && old.forEach(t => t.dispose());
@@ -188,6 +209,7 @@
           uniforms: {
             uMap: { value: tex }, uSize: { value: new T.Vector2(cw, ch) }, uR: { value: radius },
             uVid: { value: vt || tex }, uHasVid: { value: vt ? 1 : 0 }, uVidUV: { value: this.coverUV(vt, cw, ch) },
+            uVidOn: { value: vt && vt.image.readyState >= 2 ? 1 : 0 }, uBg: { value: new T.Color(getComputedStyle(this.cards[i]).backgroundColor) },
             // on narrow screens the curve is spread wider, so a card is bent less and its text stays readable
             uW: { value: W < 700 ? W * 0.9 : W / 2 }, uV: { value: 0 }, uBulge: { value: Math.min(260, W * 0.2) }, uFall: { value: Math.min(420, W * (W < 700 ? 0.22 : 0.32)) },
           },
@@ -202,10 +224,7 @@
     coverUV(vt, cw, ch) {
       const T = window.THREE, v = vt && vt.image;
       const out = new T.Vector4(1, 1, 0, 0);
-      if (!v || !v.videoWidth) {
-        if (v) v.addEventListener("loadedmetadata", () => { if (this.meshes) this.layout(); }, { once: true });
-        return out;
-      }
+      if (!v || !v.videoWidth) return out;   // set again when the first frame arrives (see capture)
       const A = cw / ch, V = v.videoWidth / v.videoHeight;
       if (V > A) { out.x = A / V; out.z = (1 - out.x) / 2; } else { out.y = V / A; out.w = (1 - out.y) / 2; }
       return out;

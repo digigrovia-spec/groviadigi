@@ -36,7 +36,7 @@ body{background:#0D0B26;color:#E9E7F8}
 .card .clip::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c,#3478FF)}
 .clip-btn{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(13,11,38,.8);cursor:pointer;display:grid;place-items:center}
 .clip-btn span{width:0;height:0;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
-.clip-btn[aria-pressed="true"] span{width:12px;height:14px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%)}
+.clip-btn.is-on span{width:12px;height:14px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%)}
 .clip-btn:focus-visible,.clip-all:focus-visible{outline:3px solid #FFAF57;outline-offset:3px}
 .t-call{--c:#22C27A}.t-growth{--c:#FFAF57}.t-review{--c:#9B6CF0}.t-content{--c:#FF7A45}.t-team{--c:#2CC6D9}.t-books{--c:#D9B45A}
 .card .clip + a:hover,.card .clip + a:focus-visible{transform:none}
