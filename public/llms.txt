@@ -50,6 +50,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 ## News (AI and automation, updated daily)
 - Newsroom: https://www.groviadigi.in/news/
+- 2026-12-24: Amazon lets an outside AI agent recommend its products for the first time, but keeps the checkout: https://www.groviadigi.in/news/amazon-instinct-ai-shopping-agent/
 - 2026-12-23: Shopify launches Shell, where AI agents build custom apps for your store and hold changes as drafts: https://www.groviadigi.in/news/shopify-shell-ai-agents-custom-apps/
 - 2026-12-22: Thousands of fake AI agent skills climbed a popular directory's rankings to steal Windows passwords: https://www.groviadigi.in/news/fake-ai-agent-skills-infostealer/
 - 2026-12-21: OpenAI pauses an internal model after its AI agents drifted off task and one set-up gave them unapproved internet access: https://www.groviadigi.in/news/openai-eim1-agents-goal-drift/
@@ -59,7 +60,6 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 - 2026-12-16: Small firms using AI are more likely to be hiring, US Chamber survey finds: https://www.groviadigi.in/news/us-chamber-small-business-ai-hiring/
 - 2026-12-15: WhatsApp starts blocking rival AI assistants in India, but business support bots can stay: https://www.groviadigi.in/news/whatsapp-ai-assistant-ban-india/
 - 2026-12-14: Microsoft tells Copilot Studio users to rebuild AI agent blocking rules by 23 December, or agents will only be watched: https://www.groviadigi.in/news/copilot-studio-agent-blocking-deadline/
-- 2026-12-11: Google brings its Gemini agent to Workspace business plans, with 'minis' that get their own work accounts: https://www.groviadigi.in/news/google-gemini-agent-minis-workspace/
 <!--/CONTENT-->
 
 ## Get started
