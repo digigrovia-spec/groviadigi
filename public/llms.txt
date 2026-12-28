@@ -40,6 +40,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 <!--CONTENT-->
 ## Blog
+- When should a business not automate? Five honest signs: https://www.groviadigi.in/blog/when-should-a-business-not-automate/
 - Cold email without landing in spam: domains, warm-up and DMARC: https://www.groviadigi.in/blog/cold-email-deliverability-domains-warm-up-dmarc/
 - Rebuilding a website without WordPress: what to keep and what to drop: https://www.groviadigi.in/blog/rebuild-website-without-wordpress/
 - How to track sales follow-ups without a CRM (and when you finally need one): https://www.groviadigi.in/blog/track-sales-follow-ups-without-crm/

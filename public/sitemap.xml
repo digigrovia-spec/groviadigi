@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://www.groviadigi.in/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.groviadigi.in/</loc><lastmod>2026-12-28</lastmod><priority>1.0</priority></url>
   <url><loc>https://www.groviadigi.in/get-started/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.groviadigi.in/services/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.groviadigi.in/work/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
@@ -8,11 +8,12 @@
   <url><loc>https://www.groviadigi.in/about/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.groviadigi.in/testimonials/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.groviadigi.in/faq/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.groviadigi.in/blog/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.groviadigi.in/news/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.groviadigi.in/blog/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.groviadigi.in/news/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.groviadigi.in/privacy/</loc><lastmod>2026-12-22</lastmod><priority>0.3</priority></url>
   <url><loc>https://www.groviadigi.in/terms/</loc><lastmod>2026-12-22</lastmod><priority>0.3</priority></url>
   <url><loc>https://www.groviadigi.in/work/solar-crm-smart-sun-power/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.groviadigi.in/blog/when-should-a-business-not-automate/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority><image:image><image:loc>https://www.groviadigi.in/images/blog/when-should-a-business-not-automate-banner.jpg</image:loc><image:title>When should a business not automate: five honest signs</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/blog/cold-email-deliverability-domains-warm-up-dmarc/</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority><image:image><image:loc>https://www.groviadigi.in/images/blog/cold-email-deliverability-domains-warm-up-dmarc-banner.jpg</image:loc><image:title>Cold email kept out of spam: sending domains, warm-up and DMARC</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/blog/rebuild-website-without-wordpress/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><image:image><image:loc>https://www.groviadigi.in/images/blog/rebuild-website-without-wordpress-banner.jpg</image:loc><image:title>Rebuilding a website without WordPress: what to keep and what to drop</image:title></image:image></url>
   <url><loc>https://www.groviadigi.in/blog/track-sales-follow-ups-without-crm/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority><image:image><image:loc>https://www.groviadigi.in/images/blog/track-sales-follow-ups-without-crm-banner.jpg</image:loc><image:title>Tracking sales follow-ups without a CRM: owner, next action and due date for every lead</image:title></image:image></url>
