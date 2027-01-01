@@ -51,6 +51,7 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 
 ## News (AI and automation, updated daily)
 - Newsroom: https://www.groviadigi.in/news/
+- 2027-01-01: Colorado and California rules on automated decisions about people start today: https://www.groviadigi.in/news/colorado-california-automated-decision-rules/
 - 2026-12-28: India asks who is responsible when an AI agent pays, shares data or gives consent for you: https://www.groviadigi.in/news/india-ai-agent-rules-consultation/
 - 2026-12-24: Amazon lets an outside AI agent recommend its products for the first time, but keeps the checkout: https://www.groviadigi.in/news/amazon-instinct-ai-shopping-agent/
 - 2026-12-23: Shopify launches Shell, where AI agents build custom apps for your store and hold changes as drafts: https://www.groviadigi.in/news/shopify-shell-ai-agents-custom-apps/
@@ -60,7 +61,6 @@ Groviadigi first asks whether automation is needed at all. The recommendation ca
 - 2026-12-18: BigCommerce launches Companion, an AI assistant that edits your store only after a person approves: https://www.groviadigi.in/news/bigcommerce-companion-ai-store-assistant/
 - 2026-12-17: Zoho opens its rebuilt Campaigns tool to all Indian businesses, with WhatsApp and AI agent access: https://www.groviadigi.in/news/zoho-campaigns-ai-agents-whatsapp-india/
 - 2026-12-16: Small firms using AI are more likely to be hiring, US Chamber survey finds: https://www.groviadigi.in/news/us-chamber-small-business-ai-hiring/
-- 2026-12-15: WhatsApp starts blocking rival AI assistants in India, but business support bots can stay: https://www.groviadigi.in/news/whatsapp-ai-assistant-ban-india/
 <!--/CONTENT-->
 
 ## Get started
